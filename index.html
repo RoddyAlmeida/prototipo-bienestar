@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="auto" data-size="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo de bienestar emocional</title>
+<meta name="description" content="Prototipo de aplicación web progresiva de apoyo al bienestar emocional, diseñado a partir de requisitos de accesibilidad y usabilidad.">
+<meta name="theme-color" content="#27479B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<div id="estado" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============ INTRODUCCIÓN (3 pantallas, ver RD-14) ============ -->
+<div id="onboarding" hidden>
+  <main class="pantalla">
+    <section id="ob-1" class="ob" aria-labelledby="ob-1-t" hidden>
+      <p class="paso">Paso 1 de 3</p>
+      <h1 id="ob-1-t" tabindex="-1">Bienvenida</h1>
+      <p>Esta aplicación ofrece ejercicios de respiración, un registro del ánimo y un resumen de tu progreso.</p>
+      <p class="aviso"><strong>Es una herramienta de apoyo, no un tratamiento.</strong> No reemplaza la atención de un profesional de la salud.</p>
+      <p>Puedes usarla sin crear una cuenta.</p>
+      <div class="acciones">
+        <button type="button" class="btn btn-primario" data-ob-next>Continuar sin cuenta</button>
+      </div>
+    </section>
+
+    <section id="ob-2" class="ob" aria-labelledby="ob-2-t" hidden>
+      <p class="paso">Paso 2 de 3</p>
+      <h1 id="ob-2-t" tabindex="-1">Tus registros</h1>
+      <p>Para mostrarte tu progreso, la aplicación puede guardar tus registros de ánimo y tus notas <strong>solo en este dispositivo</strong>. No se envían a ningún servidor.</p>
+      <p>Tú decides si se guardan. Puedes cambiarlo o borrar los registros cuando quieras, en Ajustes.</p>
+      <div class="acciones acciones-iguales">
+        <button type="button" class="btn btn-primario" data-consent="si">Sí, guardar en este dispositivo</button>
+        <button type="button" class="btn btn-primario" data-consent="no">No guardar mis registros</button>
+      </div>
+    </section>
+
+    <section id="ob-3" class="ob" aria-labelledby="ob-3-t" hidden>
+      <p class="paso">Paso 3 de 3</p>
+      <h1 id="ob-3-t" tabindex="-1">¿Qué te gustaría trabajar? (opcional)</h1>
+      <fieldset class="grupo">
+        <legend class="visually-hidden">Enfoque inicial</legend>
+        <label class="opcion"><input type="radio" name="enfoque" value="Calmar la ansiedad"><span>Calmar la ansiedad</span></label>
+        <label class="opcion"><input type="radio" name="enfoque" value="Dormir mejor"><span>Dormir mejor</span></label>
+        <label class="opcion"><input type="radio" name="enfoque" value="Registrar cómo me siento"><span>Registrar cómo me siento</span></label>
+      </fieldset>
+      <div class="acciones acciones-iguales">
+        <button type="button" class="btn btn-primario" data-ob-fin>Continuar</button>
+        <button type="button" class="btn btn-primario" data-ob-omitir>Omitir</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ APLICACIÓN ============ -->
+<div id="app" hidden>
+  <header class="cabecera">
+    <span class="marca">Prototipo de bienestar</span>
+    <a class="btn btn-sec btn-ajustes" href="#/ajustes" id="btn-ajustes">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ico"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm9 4.5v-2l-2.2-.5a7 7 0 0 0-.7-1.7l1.2-1.9-1.4-1.4-1.9 1.2a7 7 0 0 0-1.7-.7L13 3h-2l-.5 2.2a7 7 0 0 0-1.7.7L6.9 4.7 5.5 6.100l1.200 1.900a7 7 0 0 0-.7 1.700L3.800 10.200v2l2.200.5c.2.600.4 1.200.7 1.700l-1.200 1.900 1.400 1.400 1.900-1.200c.5.300 1.100.5 1.700.7L11 21h2l.5-2.200c.6-.2 1.200-.4 1.700-.7l1.900 1.200 1.400-1.400-1.200-1.900c.3-.5.5-1.100.7-1.700L21 13Z" fill="currentColor"/></svg>
+      <span>Ajustes</span>
+    </a>
+  </header>
+
+  <main id="contenido" class="pantalla">
+
+    <!-- INICIO -->
+    <section id="v-inicio" class="vista" aria-labelledby="t-inicio" hidden>
+      <h1 id="t-inicio" tabindex="-1">Inicio</h1>
+      <p id="saludo" class="lead"></p>
+      <ul class="lista-acciones">
+        <li><a class="tarjeta" href="#/practica"><span class="tarjeta-t">Práctica guiada</span><span class="tarjeta-d">Respiración guiada de 1 minuto</span></a></li>
+        <li><a class="tarjeta" href="#/animo"><span class="tarjeta-t">Registrar mi ánimo</span><span class="tarjeta-d">En tres toques</span></a></li>
+        <li><a class="tarjeta" href="#/progreso"><span class="tarjeta-t">Progreso</span><span class="tarjeta-d">Tus registros de la semana</span></a></li>
+        <li><a class="tarjeta" href="#/recordatorios"><span class="tarjeta-t">Recordatorios</span><span class="tarjeta-d">Un aviso diario a tu hora</span></a></li>
+        <li><a class="tarjeta" href="#/ajustes"><span class="tarjeta-t">Modo oscuro</span><span class="tarjeta-d">Claro, oscuro o automático</span></a></li>
+      </ul>
+    </section>
+
+    <!-- PRÁCTICA GUIADA -->
+    <section id="v-practica" class="vista" aria-labelledby="t-practica" hidden>
+      <h1 id="t-practica" tabindex="-1">Práctica guiada de respiración</h1>
+      <p>Dura un minuto. Sigue el texto: inhala, sostén y exhala. Puedes pausar o detener cuando quieras.</p>
+      <div class="respiracion" id="resp">
+        <div class="circulo" id="circulo" aria-hidden="true"></div>
+        <p class="fase" id="fase">Listo para comenzar</p>
+        <p class="tiempo">Tiempo restante: <span id="tiempo">1:00</span></p>
+      </div>
+      <div class="acciones acciones-iguales">
+        <button type="button" class="btn btn-primario" id="p-iniciar">Comenzar</button>
+        <button type="button" class="btn btn-sec" id="p-pausa" hidden>Pausar</button>
+        <button type="button" class="btn btn-sec" id="p-detener" hidden>Detener</button>
+      </div>
+      <h2>Texto de la práctica</h2>
+      <ol class="transcripcion">
+        <li>Siéntate con la espalda cómoda y apoya los pies en el suelo.</li>
+        <li>Inhala por la nariz contando hasta cuatro.</li>
+        <li>Sostén el aire contando hasta dos.</li>
+        <li>Exhala despacio por la boca contando hasta seis.</li>
+        <li>Repite el ciclo durante un minuto. Si te mareas, respira con normalidad.</li>
+      </ol>
+    </section>
+
+    <!-- ÁNIMO -->
+    <section id="v-animo" class="vista" aria-labelledby="t-animo" hidden>
+      <h1 id="t-animo" tabindex="-1">Registrar mi ánimo</h1>
+      <form id="f-animo" novalidate>
+        <fieldset class="grupo">
+          <legend>¿Cómo te sientes ahora?</legend>
+          <div class="animos">
+            <label class="animo"><input type="radio" name="animo" value="1"><span class="animo-c"><span class="animo-e" aria-hidden="true">😞</span><span class="animo-t">Muy mal</span></span></label>
+            <label class="animo"><input type="radio" name="animo" value="2"><span class="animo-c"><span class="animo-e" aria-hidden="true">🙁</span><span class="animo-t">Mal</span></span></label>
+            <label class="animo"><input type="radio" name="animo" value="3"><span class="animo-c"><span class="animo-e" aria-hidden="true">😐</span><span class="animo-t">Regular</span></span></label>
+            <label class="animo"><input type="radio" name="animo" value="4"><span class="animo-c"><span class="animo-e" aria-hidden="true">🙂</span><span class="animo-t">Bien</span></span></label>
+            <label class="animo"><input type="radio" name="animo" value="5"><span class="animo-c"><span class="animo-e" aria-hidden="true">😄</span><span class="animo-t">Muy bien</span></span></label>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label for="nota">Nota (opcional)</label>
+          <textarea id="nota" rows="3" maxlength="500" autocomplete="off"></textarea>
+        </div>
+        <p id="animo-error" class="error" hidden></p>
+        <div class="acciones">
+          <button type="submit" class="btn btn-primario">Guardar</button>
+        </div>
+      </form>
+      <p id="animo-confirma" class="confirma" hidden></p>
+    </section>
+
+    <!-- PROGRESO -->
+    <section id="v-progreso" class="vista" aria-labelledby="t-progreso" hidden>
+      <h1 id="t-progreso" tabindex="-1">Progreso</h1>
+      <p id="prog-vacio" class="aviso" hidden></p>
+      <div id="prog-datos">
+        <ul class="resumen">
+          <li><span class="num" id="r-regs">0</span><span>registros de ánimo esta semana</span></li>
+          <li><span class="num" id="r-racha">0</span><span>días seguidos con registro</span></li>
+          <li><span class="num" id="r-prac">0</span><span>prácticas completadas esta semana</span></li>
+        </ul>
+        <h2>Ánimo de los últimos 7 días</h2>
+        <ul id="tabla-dias" class="dias" aria-label="Ánimo promedio por día, últimos siete días"></ul>
+        <h2>Últimos registros</h2>
+        <ul id="ultimos" class="ultimos"></ul>
+      </div>
+    </section>
+
+    <!-- RECORDATORIOS -->
+    <section id="v-recordatorios" class="vista" aria-labelledby="t-recordatorios" hidden>
+      <h1 id="t-recordatorios" tabindex="-1">Recordatorios</h1>
+      <div class="fila-interruptor">
+        <button type="button" role="switch" aria-checked="false" id="sw-rec" class="interruptor"><span class="interruptor-nombre">Recordatorio diario</span><span class="interruptor-estado" id="sw-rec-t" aria-hidden="true">Desactivado</span></button>
+      </div>
+      <div class="campo">
+        <label for="hora-rec">Hora del recordatorio</label>
+        <input type="time" id="hora-rec" value="20:00">
+      </div>
+      <h2>Avisos en este dispositivo</h2>
+      <p id="perm-estado"></p>
+      <p id="perm-expl"></p>
+      <div class="acciones">
+        <button type="button" class="btn btn-primario" id="perm-pedir" hidden>Permitir avisos</button>
+        <button type="button" class="btn btn-sec" id="perm-probar" hidden>Probar un aviso ahora</button>
+      </div>
+      <p class="nota-proto">En este prototipo el aviso se muestra mientras la aplicación está abierta.</p>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="v-ajustes" class="vista" aria-labelledby="t-ajustes" hidden>
+      <h1 id="t-ajustes" tabindex="-1">Ajustes</h1>
+
+      <fieldset class="grupo" id="g-modo">
+        <legend>Modo oscuro</legend>
+        <label class="opcion"><input type="radio" name="tema" value="light"><span>Claro</span></label>
+        <label class="opcion"><input type="radio" name="tema" value="dark"><span>Oscuro</span></label>
+        <label class="opcion"><input type="radio" name="tema" value="auto"><span>Automático (según el dispositivo)</span></label>
+      </fieldset>
+
+      <fieldset class="grupo">
+        <legend>Tamaño del texto</legend>
+        <label class="opcion"><input type="radio" name="tam" value="normal"><span>Normal</span></label>
+        <label class="opcion"><input type="radio" name="tam" value="large"><span>Grande</span></label>
+        <label class="opcion"><input type="radio" name="tam" value="xlarge"><span>Muy grande</span></label>
+      </fieldset>
+
+      <h2>Privacidad</h2>
+      <p id="priv-estado"></p>
+      <div class="acciones acciones-iguales" id="priv-acc">
+        <button type="button" class="btn btn-sec" id="priv-cambiar">Cambiar</button>
+        <button type="button" class="btn btn-sec" id="priv-borrar">Borrar mis registros</button>
+      </div>
+      <div id="priv-confirma" hidden>
+        <p>Se borrarán todos tus registros de este dispositivo. No se puede deshacer.</p>
+        <div class="acciones acciones-iguales">
+          <button type="button" class="btn btn-primario" id="priv-borrar-si">Sí, borrar</button>
+          <button type="button" class="btn btn-primario" id="priv-borrar-no">Cancelar</button>
+        </div>
+      </div>
+
+      <h2>Acerca de este prototipo</h2>
+      <p class="aviso"><strong>Es una herramienta de apoyo, no un tratamiento.</strong> No ofrece diagnóstico ni servicios clínicos. Si necesitas ayuda profesional, consulta a un profesional de la salud.</p>
+      <p>Prototipo de diseño elaborado con apoyo de inteligencia artificial a partir de una evaluación de accesibilidad y usabilidad de aplicaciones de salud mental. Es una propuesta de diseño, no una solución comprobada.</p>
+      <p>Versión 0.1. Idioma: español.</p>
+    </section>
+  </main>
+
+  <nav class="barra" aria-label="Principal">
+    <ul>
+      <li><a href="#/inicio" data-nav="inicio"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ico"><path d="M12 3 3 10.500V21h6v-6h6v6h6V10.500Z" fill="currentColor"/></svg><span>Inicio</span></a></li>
+      <li><a href="#/animo" data-nav="animo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-3.500 7.500a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3Zm7 0a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3ZM12 18c-2.300 0-4.100-1.300-4.900-3h9.800c-.8 1.700-2.600 3-4.900 3Z" fill="currentColor"/></svg><span>Ánimo</span></a></li>
+      <li><a href="#/progreso" data-nav="progreso"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ico"><path d="M4 20V10h4v10Zm6 0V4h4v16Zm6 0v-7h4v7Z" fill="currentColor"/></svg><span>Progreso</span></a></li>
+      <li><a href="#/recordatorios" data-nav="recordatorios"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ico"><path d="M12 22a2.500 2.500 0 0 0 2.500-2.500h-5A2.500 2.500 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5.500-6.800V3.500a1.500 1.500 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z" fill="currentColor"/></svg><span>Recordatorios</span></a></li>
+    </ul>
+  </nav>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
