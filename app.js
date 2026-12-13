@@ -1,4 +1,4 @@
-/* Prototipo de bienestar emocional · lógica de la aplicación
+/* Prototipo de bienestar emocional · lógica de la aplicación (v0.2)
    Sin dependencias. Los datos se guardan solo en este dispositivo (localStorage) y solo con consentimiento. */
 (function () {
   'use strict';
@@ -12,7 +12,7 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } },
     del: function (k) { try { localStorage.removeItem(k); } catch (e) { /* nada */ } }
   };
-  var prefs = LS.get('pb_prefs', { tema: 'auto', tam: 'normal', hora: '20:00', recOn: false, onboarded: false, consent: null, enfoque: '' });
+  var prefs = LS.get('pb_prefs', { tema: 'auto', tam: 'normal', mov: false, hora: '20:00', recOn: false, onboarded: false, consent: null, enfoque: '' });
   var memoria = { animos: [], practicas: [] };   // si no hay consentimiento, solo en memoria
   var datos = prefs.consent === 'si' ? LS.get('pb_datos', { animos: [], practicas: [] }) : memoria;
 
@@ -22,29 +22,31 @@
   /* ---------- Utilidades ---------- */
   var ETQ = { 1: 'Muy mal', 2: 'Mal', 3: 'Regular', 4: 'Bien', 5: 'Muy bien' };
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var DIAS3 = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function hhmm(t) { var d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
   function claveDia(t) { var d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function coma(n) { return n.toFixed(1).replace('.', ','); }
   function anunciar(texto) {
     var r = $('#estado'); r.textContent = '';
     window.setTimeout(function () { r.textContent = texto; }, 60);
   }
   function el(tag, txt, cls) { var e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; }
+  function vibrar() { if (navigator.vibrate && !prefs.mov) { try { navigator.vibrate(40); } catch (e) { /* nada */ } } }
 
-  /* ---------- Apariencia (RD-03, RD-11) ---------- */
+  /* ---------- Apariencia (RD-03, RD-11, RD-24) ---------- */
   function aplicarApariencia() {
     var h = document.documentElement;
     h.setAttribute('data-theme', prefs.tema);
     h.setAttribute('data-size', prefs.tam);
+    if (prefs.mov) h.setAttribute('data-motion', 'reducir'); else h.removeAttribute('data-motion');
     var m = document.querySelector('meta[name="theme-color"]');
     var oscuro = prefs.tema === 'dark' || (prefs.tema === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
     if (m) m.setAttribute('content', oscuro ? '#121419' : '#27479B');
   }
 
   /* ---------- Introducción (RD-14, RD-15, RD-20) ---------- */
-  var obPaso = 1;
   function mostrarOb(n) {
-    obPaso = n;
     $$('.ob').forEach(function (s) { s.hidden = s.id !== 'ob-' + n; });
     var t = $('#ob-' + n + '-t'); document.title = t.textContent + ' · Prototipo de bienestar';
     t.focus();
@@ -72,12 +74,15 @@
 
   /* ---------- Rutas ---------- */
   var VISTAS = {
-    inicio: { id: 'v-inicio', titulo: 'Inicio', nav: 'inicio', al: vistaInicio },
-    practica: { id: 'v-practica', titulo: 'Práctica guiada de respiración', nav: 'inicio', al: vistaPractica },
-    animo: { id: 'v-animo', titulo: 'Registrar mi ánimo', nav: 'animo', al: vistaAnimo },
-    progreso: { id: 'v-progreso', titulo: 'Progreso', nav: 'progreso', al: vistaProgreso },
-    recordatorios: { id: 'v-recordatorios', titulo: 'Recordatorios', nav: 'recordatorios', al: vistaRecordatorios },
-    ajustes: { id: 'v-ajustes', titulo: 'Ajustes', nav: '', al: vistaAjustes }
+    'inicio': { id: 'v-inicio', titulo: 'Inicio', nav: 'inicio', al: vistaInicio },
+    'practica': { id: 'v-practica', titulo: 'Práctica guiada', nav: 'inicio' },
+    'practica/respiracion': { id: 'v-resp', titulo: 'Respiración guiada', nav: 'inicio', al: function () { vistaResp('respiracion'); } },
+    'practica/cuadrada': { id: 'v-resp', titulo: 'Respiración cuadrada', nav: 'inicio', al: function () { vistaResp('cuadrada'); } },
+    'practica/anclaje': { id: 'v-ancla', titulo: 'Anclaje 5-4-3-2-1', nav: 'inicio', al: vistaAncla },
+    'animo': { id: 'v-animo', titulo: 'Registrar mi ánimo', nav: 'animo', al: vistaAnimo },
+    'progreso': { id: 'v-progreso', titulo: 'Progreso', nav: 'progreso', al: vistaProgreso },
+    'recordatorios': { id: 'v-recordatorios', titulo: 'Recordatorios', nav: 'recordatorios', al: vistaRecordatorios },
+    'ajustes': { id: 'v-ajustes', titulo: 'Ajustes', nav: '', al: vistaAjustes }
   };
   function ruta() {
     if (!prefs.onboarded) return;
@@ -97,35 +102,72 @@
   function vistaInicio() {
     var h = new Date().getHours();
     var s = h < 12 ? 'Buenos días.' : (h < 19 ? 'Buenas tardes.' : 'Buenas noches.');
-    $('#saludo').textContent = s + (prefs.enfoque ? ' Tu enfoque: ' + prefs.enfoque.toLowerCase() + '.' : '') + ' ¿Qué quieres hacer?';
+    $('#saludo').textContent = s + ' ¿Qué quieres hacer?';
+    var ef = $('#enfoque-l'); ef.hidden = !prefs.enfoque; ef.textContent = prefs.enfoque ? 'Tu enfoque: ' + prefs.enfoque.toLowerCase() + '.' : '';
+    var hoy = claveDia(Date.now());
+    var a = datos.animos.some(function (x) { return claveDia(x.t) === hoy; });
+    var p = datos.practicas.some(function (x) { return claveDia(x.t) === hoy; });
+    $('#hoy-animo').textContent = 'Ánimo de hoy: ' + (a ? '✓ registrado' : 'pendiente');
+    $('#hoy-practica').textContent = 'Práctica de hoy: ' + (p ? '✓ hecha' : 'pendiente');
+    var c = $('#hero-cta');
+    if (!a) { c.textContent = 'Registrar mi ánimo'; c.setAttribute('href', '#/animo'); }
+    else if (!p) { c.textContent = 'Hacer una práctica'; c.setAttribute('href', '#/practica'); }
+    else { c.textContent = 'Ver mi progreso'; c.setAttribute('href', '#/progreso'); }
   }
 
-  /* ---------- Práctica guiada (T1) ---------- */
-  var P = { corre: false, pausa: false, resta: 60, tm: null };
-  var FASES = [['Inhala', 4], ['Sostén el aire', 2], ['Exhala', 6]];
+  /* ---------- Prácticas con temporizador (T1) ---------- */
+  var PR = {
+    respiracion: {
+      titulo: 'Respiración guiada', seg: 60, cuadrada: false,
+      intro: 'Dura un minuto. Sigue el texto: inhala, sostén y exhala. Puedes pausar o detener cuando quieras.',
+      fases: [['Inhala', 4], ['Sostén el aire', 2], ['Exhala', 6]],
+      texto: ['Siéntate con la espalda cómoda y apoya los pies en el suelo.', 'Inhala por la nariz contando hasta cuatro.', 'Sostén el aire contando hasta dos.', 'Exhala despacio por la boca contando hasta seis.', 'Repite el ciclo durante un minuto. Si te mareas, respira con normalidad.']
+    },
+    cuadrada: {
+      titulo: 'Respiración cuadrada', seg: 120, cuadrada: true,
+      intro: 'Dura dos minutos. Cada tiempo dura lo mismo: cuatro cuentas. Puedes pausar o detener cuando quieras.',
+      fases: [['Inhala', 4], ['Sostén el aire', 4], ['Exhala', 4], ['Sostén sin aire', 4]],
+      texto: ['Siéntate con la espalda cómoda y apoya los pies en el suelo.', 'Inhala por la nariz contando hasta cuatro.', 'Sostén el aire contando hasta cuatro.', 'Exhala despacio contando hasta cuatro.', 'Sostén sin aire contando hasta cuatro.', 'Repite el ciclo durante dos minutos. Si te mareas, respira con normalidad.']
+    }
+  };
+  var P = { id: 'respiracion', corre: false, pausa: false, resta: 60, tm: null, faseAnt: '' };
   function fmt(s) { return Math.floor(s / 60) + ':' + pad(s % 60); }
+  function cfg() { return PR[P.id]; }
   function faseActual() {
-    var t = (60 - P.resta) % 12, acum = 0;
-    for (var i = 0; i < FASES.length; i++) { acum += FASES[i][1]; if (t < acum) return FASES[i][0]; }
-    return FASES[0][0];
+    var c = cfg(), ciclo = c.fases.reduce(function (a, f) { return a + f[1]; }, 0);
+    var t = (c.seg - P.resta) % ciclo, acum = 0;
+    for (var i = 0; i < c.fases.length; i++) { acum += c.fases[i][1]; if (t < acum) return c.fases[i][0]; }
+    return c.fases[0][0];
   }
   function pintarPractica() {
+    var c = cfg();
     $('#tiempo').textContent = fmt(P.resta);
-    $('#fase').textContent = P.corre ? (P.pausa ? 'En pausa' : faseActual()) : $('#fase').textContent;
+    $('#anillo-p').style.strokeDashoffset = String(100 * (1 - P.resta / c.seg));
+    if (P.corre) {
+      var f = P.pausa ? 'En pausa' : faseActual();
+      $('#fase').textContent = f;
+      if (!P.pausa && f !== P.faseAnt) { vibrar(); P.faseAnt = f; }
+    }
   }
-  function vistaPractica() {
-    P.corre = false; P.pausa = false; P.resta = 60;
-    $('#fase').textContent = 'Listo para comenzar'; $('#tiempo').textContent = '1:00';
-    var c = $('#circulo'); c.className = 'circulo';
+  function vistaResp(id) {
+    detenerPractica(true);
+    P.id = id; var c = cfg(); P.corre = false; P.pausa = false; P.resta = c.seg; P.faseAnt = '';
+    $('#t-resp').textContent = c.titulo; $('#resp-intro').textContent = c.intro;
+    var ol = $('#resp-texto'); ol.textContent = '';
+    c.texto.forEach(function (t) { ol.appendChild(el('li', t)); });
+    $('#fase').textContent = 'Listo para comenzar'; $('#tiempo').textContent = fmt(c.seg);
+    $('#anillo-p').style.strokeDashoffset = '0';
+    $('#circulo').className = 'circulo';
     $('#p-iniciar').hidden = false; $('#p-pausa').hidden = true; $('#p-detener').hidden = true;
     $('#p-iniciar').textContent = 'Comenzar';
   }
   function iniciarPractica() {
-    P.corre = true; P.pausa = false; P.resta = 60;
-    $('#circulo').className = 'circulo anim';
+    var c = cfg();
+    P.corre = true; P.pausa = false; P.resta = c.seg; P.faseAnt = '';
+    $('#circulo').className = 'circulo anim' + (c.cuadrada ? ' cuadrada' : '');
     $('#p-iniciar').hidden = true; $('#p-pausa').hidden = false; $('#p-detener').hidden = false;
     $('#p-pausa').textContent = 'Pausar';
-    anunciar('Práctica iniciada. Dura un minuto.');
+    anunciar('Práctica iniciada. Dura ' + (c.seg === 60 ? 'un minuto' : (c.seg / 60) + ' minutos') + '.');
     pintarPractica();
     window.clearInterval(P.tm);
     P.tm = window.setInterval(function () {
@@ -144,12 +186,13 @@
   }
   function terminarPractica() {
     window.clearInterval(P.tm); P.corre = false;
-    datos.practicas.push({ t: Date.now() }); guardarDatos();
+    datos.practicas.push({ t: Date.now(), id: P.id }); guardarDatos();
     $('#fase').textContent = 'Práctica completada'; $('#tiempo').textContent = '0:00';
+    $('#anillo-p').style.strokeDashoffset = '100';
     $('#circulo').className = 'circulo';
     $('#p-pausa').hidden = true; $('#p-detener').hidden = true;
     $('#p-iniciar').hidden = false; $('#p-iniciar').textContent = 'Repetir';
-    anunciar('Práctica completada.'); $('#p-iniciar').focus();
+    vibrar(); anunciar('Práctica completada.'); $('#p-iniciar').focus();
   }
   function detenerPractica(silencio) {
     if (!P.corre) return;
@@ -161,10 +204,37 @@
     anunciar('Práctica detenida.'); $('#p-iniciar').focus();
   }
 
+  /* ---------- Anclaje 5-4-3-2-1 (paso a paso) ---------- */
+  var AN = [
+    ['5 cosas que ves', 'Mira a tu alrededor y nombra cinco cosas que puedes ver.'],
+    ['4 cosas que sientes', 'Nota cuatro cosas que puedes tocar o sentir, como la ropa o el suelo bajo tus pies.'],
+    ['3 cosas que oyes', 'Escucha y nombra tres sonidos, cercanos o lejanos.'],
+    ['2 cosas que hueles', 'Nota dos olores. Si no percibes ninguno, recuerda dos olores que te gusten.'],
+    ['1 cosa que saboreas', 'Nota un sabor en tu boca o imagina tu sabor favorito.']
+  ];
+  var an = 0;
+  function pintarAncla(anuncio) {
+    $('#ancla-n').textContent = 'Paso ' + (an + 1) + ' de ' + AN.length;
+    $('#ancla-t').textContent = AN[an][0]; $('#ancla-d').textContent = AN[an][1];
+    $('#ancla-ant').disabled = an === 0;
+    $('#ancla-sig').textContent = an === AN.length - 1 ? 'Terminar' : 'Siguiente';
+    if (anuncio) anunciar('Paso ' + (an + 1) + ' de ' + AN.length + ': ' + AN[an][0] + '. ' + AN[an][1]);
+  }
+  function vistaAncla() {
+    an = 0;
+    var ol = $('#ancla-texto'); ol.textContent = '';
+    AN.forEach(function (p) { ol.appendChild(el('li', p[0] + '. ' + p[1])); });
+    pintarAncla(false);
+  }
+
   /* ---------- Registro de ánimo (T2) ---------- */
   function vistaAnimo() {
     $$('input[name="animo"]').forEach(function (i) { i.checked = false; });
-    $('#nota').value = ''; $('#animo-error').hidden = true; $('#animo-confirma').hidden = true;
+    $$('input[name="factor"]').forEach(function (i) { i.checked = false; });
+    $('#nota').value = ''; $('#mas').open = false; $('#animo-error').hidden = true; $('#animo-confirma').hidden = true;
+    var u = datos.animos[datos.animos.length - 1], ul = $('#animo-ultimo');
+    ul.hidden = !u;
+    if (u) { var hoy = claveDia(Date.now()) === claveDia(u.t); ul.textContent = 'Último registro: ' + ETQ[u.v] + ', ' + (hoy ? 'hoy' : DIAS[new Date(u.t).getDay()] + ' ' + new Date(u.t).getDate()) + ' a las ' + hhmm(u.t) + '.'; }
   }
   function guardarAnimo(ev) {
     ev.preventDefault();
@@ -173,11 +243,13 @@
     if (!s) { err.textContent = 'Elige cómo te sientes antes de guardar.'; err.hidden = false; $('input[name="animo"]').focus(); anunciar('Error: elige cómo te sientes antes de guardar.'); return; }
     err.hidden = true;
     var v = parseInt(s.value, 10);
-    datos.animos.push({ t: Date.now(), v: v, n: $('#nota').value.trim() }); guardarDatos();
+    var f = $$('input[name="factor"]:checked').map(function (i) { return i.value; });
+    datos.animos.push({ t: Date.now(), v: v, n: $('#nota').value.trim(), f: f }); guardarDatos();
     var msg = 'Guardado: ' + ETQ[v] + ', hoy a las ' + hhmm(Date.now()) + '.';
     var c = $('#animo-confirma'); c.textContent = msg; c.hidden = false;
     anunciar(msg);                       // se anuncia sin mover el foco (RD-16)
-    s.checked = false; $('#nota').value = '';
+    vibrar();
+    $('#mas').open = false; s.checked = false; $$('input[name="factor"]').forEach(function (i) { i.checked = false; }); $('#nota').value = '';
   }
 
   /* ---------- Progreso (T3) ---------- */
@@ -185,7 +257,11 @@
     var ahora = Date.now(), dias = [], i;
     for (i = 6; i >= 0; i--) { var d = new Date(ahora - i * 86400000); dias.push({ k: claveDia(d), d: d, n: 0, s: 0 }); }
     var mapa = {}; dias.forEach(function (x) { mapa[x.k] = x; });
-    datos.animos.forEach(function (a) { var x = mapa[claveDia(a.t)]; if (x) { x.n++; x.s += a.v; } });
+    var fac = {}, sumaT = 0;
+    datos.animos.forEach(function (a) {
+      var x = mapa[claveDia(a.t)];
+      if (x) { x.n++; x.s += a.v; sumaT += a.v; (a.f || []).forEach(function (q) { fac[q] = (fac[q] || 0) + 1; }); }
+    });
     var pr = datos.practicas.filter(function (p) { return mapa[claveDia(p.t)]; }).length;
     var tot = dias.reduce(function (a, x) { return a + x.n; }, 0);
     var racha = 0;
@@ -200,20 +276,40 @@
     }
     vacio.hidden = true; cont.hidden = false;
     $('#r-regs').textContent = tot; $('#r-racha').textContent = racha; $('#r-prac').textContent = pr;
+    var prom = tot ? sumaT / tot : 0;
+    $('#r-resumen').textContent = tot
+      ? 'Esta semana tu ánimo promedio fue ' + coma(prom) + ' de 5 (' + ETQ[Math.round(prom)] + ') en ' + tot + (tot === 1 ? ' registro.' : ' registros.')
+      : 'Esta semana aún no registraste tu ánimo.';
+    // Gráfico de barras (decorativo: la lista de abajo contiene los mismos datos)
+    var g = $('#grafico'); g.textContent = '';
+    dias.forEach(function (x) {
+      var col = el('div', '', 'gcol');
+      if (x.n) {
+        var p = x.s / x.n;
+        col.appendChild(el('span', String(Math.round(p * 10) / 10).replace('.', ','), 'gvalor'));
+        var b = el('div', '', 'gbarra'); b.style.height = 'calc(' + (p / 5) + ' * 5.5rem)'; col.appendChild(b);
+      } else { col.appendChild(el('span', '–', 'gvalor')); var b0 = el('div', '', 'gbarra'); b0.style.height = '.25rem'; b0.style.opacity = '.35'; col.appendChild(b0); }
+      col.appendChild(el('span', DIAS3[x.d.getDay()], 'gdia'));
+      g.appendChild(col);
+    });
     var tb = $('#tabla-dias'); tb.textContent = '';
     dias.slice().reverse().forEach(function (x) {
       var li = el('li'); li.appendChild(el('strong', DIAS[x.d.getDay()] + ' ' + x.d.getDate()));
       if (x.n) {
-        var prom = x.s / x.n;
-        li.appendChild(el('span', x.n + (x.n === 1 ? ' registro' : ' registros') + ' · ánimo promedio ' + prom.toFixed(1).replace('.', ',') + ' de 5 (' + ETQ[Math.round(prom)] + ')', 'dia-d'));
-        var b = el('span', '', 'barra-animo'); b.style.width = (prom / 5 * 100) + '%'; b.setAttribute('aria-hidden', 'true'); li.appendChild(b);
+        var pm = x.s / x.n;
+        li.appendChild(el('span', x.n + (x.n === 1 ? ' registro' : ' registros') + ' · ánimo promedio ' + coma(pm) + ' de 5 (' + ETQ[Math.round(pm)] + ')', 'dia-d'));
+        var b = el('span', '', 'barra-animo'); b.style.width = (pm / 5 * 100) + '%'; b.setAttribute('aria-hidden', 'true'); li.appendChild(b);
       } else { li.appendChild(el('span', 'Sin registro', 'dia-d')); }
       tb.appendChild(li);
     });
+    var claves = Object.keys(fac).sort(function (a, b) { return fac[b] - fac[a]; }).slice(0, 3);
+    $('#bloque-factores').hidden = !claves.length;
+    $('#factores').textContent = claves.map(function (q) { return q + ' (' + fac[q] + ')'; }).join(', ') + '.';
     var ul = $('#ultimos'); ul.textContent = '';
     datos.animos.slice(-5).reverse().forEach(function (a) {
       var li = el('li'); var d = new Date(a.t);
       li.appendChild(el('strong', ETQ[a.v])); li.appendChild(document.createTextNode(' · ' + DIAS[d.getDay()] + ' ' + d.getDate() + ', ' + hhmm(a.t)));
+      if (a.f && a.f.length) { li.appendChild(el('br')); li.appendChild(document.createTextNode('Influyó: ' + a.f.join(', '))); }
       if (a.n) { li.appendChild(el('br')); li.appendChild(document.createTextNode(a.n)); }
       ul.appendChild(li);
     });
@@ -267,15 +363,43 @@
   function vistaAjustes() {
     $$('input[name="tema"]').forEach(function (i) { i.checked = i.value === prefs.tema; });
     $$('input[name="tam"]').forEach(function (i) { i.checked = i.value === prefs.tam; });
+    $('#mov').checked = !!prefs.mov;
+    $('#bloque-instalar').hidden = !instalador;
     textoPrivacidad();
     $('#priv-confirma').hidden = true; $('#priv-acc').hidden = false;
   }
+  function csv(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }
+  function exportar() {
+    var filas = ['tipo,fecha,hora,animo,etiqueta,factores,nota,practica'];
+    datos.animos.forEach(function (a) {
+      filas.push(['animo', claveDia(a.t), hhmm(a.t), a.v, csv(ETQ[a.v]), csv((a.f || []).join('; ')), csv(a.n || ''), ''].join(','));
+    });
+    datos.practicas.forEach(function (p) { filas.push(['practica', claveDia(p.t), hhmm(p.t), '', '', '', '', csv(p.id || '')].join(',')); });
+    var blob = new Blob(['﻿' + filas.join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mis-registros.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    anunciar('Archivo de registros descargado.');
+  }
+
+  /* ---------- Instalación ---------- */
+  var instalador = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); instalador = e;
+    var b = $('#bloque-instalar'); if (b) b.hidden = false;
+  });
+  window.addEventListener('appinstalled', function () { instalador = null; var b = $('#bloque-instalar'); if (b) b.hidden = true; anunciar('Aplicación instalada.'); });
 
   /* ---------- Eventos ---------- */
   function enlazar() {
     $('#p-iniciar').addEventListener('click', iniciarPractica);
     $('#p-pausa').addEventListener('click', alternarPausa);
     $('#p-detener').addEventListener('click', function () { detenerPractica(); });
+    $('#ancla-ant').addEventListener('click', function () { if (an > 0) { an--; pintarAncla(true); } });
+    $('#ancla-sig').addEventListener('click', function () {
+      if (an < AN.length - 1) { an++; pintarAncla(true); }
+      else { datos.practicas.push({ t: Date.now(), id: 'anclaje' }); guardarDatos(); vibrar(); anunciar('Práctica completada.'); location.hash = '#/practica'; }
+    });
     $('#f-animo').addEventListener('submit', guardarAnimo);
 
     $('#sw-rec').addEventListener('click', function () {
@@ -296,11 +420,16 @@
     $$('input[name="tam"]').forEach(function (i) {
       i.addEventListener('change', function () { prefs.tam = i.value; guardarPrefs(); aplicarApariencia(); });
     });
+    $('#mov').addEventListener('change', function (e) { prefs.mov = e.target.checked; guardarPrefs(); aplicarApariencia(); });
+    $('#btn-instalar').addEventListener('click', function () {
+      if (!instalador) return; instalador.prompt(); instalador.userChoice.then(function () { instalador = null; $('#bloque-instalar').hidden = true; });
+    });
     $('#priv-cambiar').addEventListener('click', function () {
-      if (prefs.consent === 'si') { prefs.consent = 'no'; memoria.animos = datos.animos.slice(); memoria.practicas = datos.practicas.slice(); datos = memoria; }
+      if (prefs.consent === 'si') { prefs.consent = 'no'; memoria.animos = datos.animos.slice(); memoria.practicas = datos.practicas.slice(); datos = memoria; LS.del('pb_datos'); }
       else { prefs.consent = 'si'; datos = { animos: memoria.animos.slice(), practicas: memoria.practicas.slice() }; guardarDatos(); }
       guardarPrefs(); textoPrivacidad(); anunciar($('#priv-estado').textContent);
     });
+    $('#priv-exportar').addEventListener('click', exportar);
     $('#priv-borrar').addEventListener('click', function () { $('#priv-acc').hidden = true; $('#priv-confirma').hidden = false; $('#priv-borrar-no').focus(); });
     $('#priv-borrar-no').addEventListener('click', function () { $('#priv-confirma').hidden = true; $('#priv-acc').hidden = false; $('#priv-borrar').focus(); });
     $('#priv-borrar-si').addEventListener('click', function () {

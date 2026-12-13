@@ -14,15 +14,28 @@
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
+<!-- Iconos (decorativos) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-animo" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-3.500 7.500a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3Zm7 0a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3ZM12 18c-2.300 0-4.100-1.300-4.900-3h9.800c-.8 1.700-2.600 3-4.900 3Z" fill="currentColor"/></symbol>
+  <symbol id="i-progreso" viewBox="0 0 24 24"><path d="M4 20V10h4v10Zm6 0V4h4v16Zm6 0v-7h4v7Z" fill="currentColor"/></symbol>
+  <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M12 22a2.500 2.500 0 0 0 2.500-2.500h-5A2.500 2.500 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5.500-6.800V3.500a1.500 1.500 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z" fill="currentColor"/></symbol>
+  <symbol id="i-respira" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></symbol>
+  <symbol id="i-luna" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800Z" fill="currentColor"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M3 6h9m4 0h5M3 12h3m4 0h11M3 18h11m4 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="14" cy="6" r="2.500" fill="currentColor"/><circle cx="8" cy="12" r="2.500" fill="currentColor"/><circle cx="16" cy="18" r="2.500" fill="currentColor"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M9 16.200 4.800 12l-1.400 1.400L9 19 21 7l-1.400-1.400Z" fill="currentColor"/></symbol>
+</svg>
+
 <div id="estado" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <!-- ============ INTRODUCCIÓN (3 pantallas, ver RD-14) ============ -->
 <div id="onboarding" hidden>
   <main class="pantalla">
     <section id="ob-1" class="ob" aria-labelledby="ob-1-t" hidden>
+      <svg class="ilustra" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><circle cx="100" cy="60" r="52" class="il-a"/><circle cx="100" cy="60" r="36" class="il-b"/><circle cx="100" cy="60" r="20" class="il-c"/></svg>
       <p class="paso">Paso 1 de 3</p>
       <h1 id="ob-1-t" tabindex="-1">Bienvenida</h1>
-      <p>Esta aplicación ofrece ejercicios de respiración, un registro del ánimo y un resumen de tu progreso.</p>
+      <p>Esta aplicación ofrece ejercicios de respiración y atención plena, un registro del ánimo y un resumen de tu progreso.</p>
       <p class="aviso"><strong>Es una herramienta de apoyo, no un tratamiento.</strong> No reemplaza la atención de un profesional de la salud.</p>
       <p>Puedes usarla sin crear una cuenta.</p>
       <div class="acciones">
@@ -61,9 +74,9 @@
 <!-- ============ APLICACIÓN ============ -->
 <div id="app" hidden>
   <header class="cabecera">
-    <span class="marca">Prototipo de bienestar</span>
+    <span class="marca"><svg class="marca-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-respira"/></svg>Bienestar</span>
     <a class="btn btn-sec btn-ajustes" href="#/ajustes" id="btn-ajustes">
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ico"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm9 4.5v-2l-2.2-.5a7 7 0 0 0-.7-1.7l1.2-1.9-1.4-1.4-1.9 1.2a7 7 0 0 0-1.7-.7L13 3h-2l-.5 2.2a7 7 0 0 0-1.7.7L6.9 4.7 5.5 6.100l1.200 1.900a7 7 0 0 0-.7 1.700L3.800 10.200v2l2.200.5c.2.600.4 1.200.7 1.700l-1.200 1.900 1.400 1.400 1.900-1.200c.5.300 1.100.5 1.700.7L11 21h2l.5-2.200c.6-.2 1.200-.4 1.700-.7l1.900 1.200 1.400-1.400-1.200-1.900c.3-.5.5-1.100.7-1.700L21 13Z" fill="currentColor"/></svg>
+      <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-ajustes"/></svg>
       <span>Ajustes</span>
     </a>
   </header>
@@ -73,22 +86,45 @@
     <!-- INICIO -->
     <section id="v-inicio" class="vista" aria-labelledby="t-inicio" hidden>
       <h1 id="t-inicio" tabindex="-1">Inicio</h1>
-      <p id="saludo" class="lead"></p>
+      <div class="hero">
+        <p id="saludo" class="hero-saludo"></p>
+        <p id="enfoque-l" class="hero-enfoque" hidden></p>
+        <ul class="hoy" aria-label="Tu día">
+          <li id="hoy-animo"></li>
+          <li id="hoy-practica"></li>
+        </ul>
+        <a class="btn btn-primario hero-cta" id="hero-cta" href="#/animo">Registrar mi ánimo</a>
+      </div>
       <ul class="lista-acciones">
-        <li><a class="tarjeta" href="#/practica"><span class="tarjeta-t">Práctica guiada</span><span class="tarjeta-d">Respiración guiada de 1 minuto</span></a></li>
-        <li><a class="tarjeta" href="#/animo"><span class="tarjeta-t">Registrar mi ánimo</span><span class="tarjeta-d">En tres toques</span></a></li>
-        <li><a class="tarjeta" href="#/progreso"><span class="tarjeta-t">Progreso</span><span class="tarjeta-d">Tus registros de la semana</span></a></li>
-        <li><a class="tarjeta" href="#/recordatorios"><span class="tarjeta-t">Recordatorios</span><span class="tarjeta-d">Un aviso diario a tu hora</span></a></li>
-        <li><a class="tarjeta" href="#/ajustes"><span class="tarjeta-t">Modo oscuro</span><span class="tarjeta-d">Claro, oscuro o automático</span></a></li>
+        <li><a class="tarjeta" href="#/practica"><span class="tarjeta-i t-azul"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-respira"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Práctica guiada</span><span class="tarjeta-d">Respiración y atención plena, de 1 a 3 minutos</span></span></a></li>
+        <li><a class="tarjeta" href="#/animo"><span class="tarjeta-i t-ambar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-animo"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Registrar mi ánimo</span><span class="tarjeta-d">En tres toques</span></span></a></li>
+        <li><a class="tarjeta" href="#/progreso"><span class="tarjeta-i t-verde"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-progreso"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Progreso</span><span class="tarjeta-d">Tus registros de la semana</span></span></a></li>
+        <li><a class="tarjeta" href="#/recordatorios"><span class="tarjeta-i t-rosa"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-aviso"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Recordatorios</span><span class="tarjeta-d">Un aviso diario a tu hora</span></span></a></li>
+        <li><a class="tarjeta" href="#/ajustes"><span class="tarjeta-i t-violeta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-luna"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Modo oscuro</span><span class="tarjeta-d">Claro, oscuro o automático</span></span></a></li>
       </ul>
     </section>
 
-    <!-- PRÁCTICA GUIADA -->
+    <!-- PRÁCTICA GUIADA: biblioteca -->
     <section id="v-practica" class="vista" aria-labelledby="t-practica" hidden>
-      <h1 id="t-practica" tabindex="-1">Práctica guiada de respiración</h1>
-      <p>Dura un minuto. Sigue el texto: inhala, sostén y exhala. Puedes pausar o detener cuando quieras.</p>
+      <h1 id="t-practica" tabindex="-1">Práctica guiada</h1>
+      <p>Elige una práctica. Todas tienen el texto completo a la vista y puedes pausarlas o detenerlas cuando quieras.</p>
+      <ul class="lista-acciones">
+        <li><a class="tarjeta" href="#/practica/respiracion"><span class="tarjeta-i t-azul"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-respira"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Respiración guiada</span><span class="tarjeta-d">1 minuto · inhala, sostén y exhala</span></span></a></li>
+        <li><a class="tarjeta" href="#/practica/cuadrada"><span class="tarjeta-i t-verde"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-respira"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Respiración cuadrada</span><span class="tarjeta-d">2 minutos · cuatro tiempos iguales</span></span></a></li>
+        <li><a class="tarjeta" href="#/practica/anclaje"><span class="tarjeta-i t-ambar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ok"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Anclaje <span class="nb">5-4-3-2-1</span></span><span class="tarjeta-d">3 minutos · paso a paso con tus sentidos</span></span></a></li>
+      </ul>
+    </section>
+
+    <!-- PRÁCTICA: respiración (temporizador) -->
+    <section id="v-resp" class="vista" aria-labelledby="t-resp" hidden>
+      <p class="migas"><a href="#/practica">Volver a Práctica guiada</a></p>
+      <h1 id="t-resp" tabindex="-1">Respiración guiada</h1>
+      <p id="resp-intro"></p>
       <div class="respiracion" id="resp">
-        <div class="circulo" id="circulo" aria-hidden="true"></div>
+        <div class="anillo" aria-hidden="true">
+          <svg viewBox="0 0 120 120" focusable="false"><circle class="anillo-f" cx="60" cy="60" r="54"/><circle class="anillo-p" id="anillo-p" cx="60" cy="60" r="54" pathLength="100"/></svg>
+          <div class="circulo" id="circulo"></div>
+        </div>
         <p class="fase" id="fase">Listo para comenzar</p>
         <p class="tiempo">Tiempo restante: <span id="tiempo">1:00</span></p>
       </div>
@@ -98,33 +134,61 @@
         <button type="button" class="btn btn-sec" id="p-detener" hidden>Detener</button>
       </div>
       <h2>Texto de la práctica</h2>
-      <ol class="transcripcion">
-        <li>Siéntate con la espalda cómoda y apoya los pies en el suelo.</li>
-        <li>Inhala por la nariz contando hasta cuatro.</li>
-        <li>Sostén el aire contando hasta dos.</li>
-        <li>Exhala despacio por la boca contando hasta seis.</li>
-        <li>Repite el ciclo durante un minuto. Si te mareas, respira con normalidad.</li>
-      </ol>
+      <ol class="transcripcion" id="resp-texto"></ol>
+    </section>
+
+    <!-- PRÁCTICA: anclaje (paso a paso) -->
+    <section id="v-ancla" class="vista" aria-labelledby="t-ancla" hidden>
+      <p class="migas"><a href="#/practica">Volver a Práctica guiada</a></p>
+      <h1 id="t-ancla" tabindex="-1">Anclaje <span class="nb">5-4-3-2-1</span></h1>
+      <p>Lleva la atención al presente nombrando lo que percibes. Avanza a tu ritmo.</p>
+      <div class="paso-ancla" id="ancla-paso" aria-live="off">
+        <p class="paso" id="ancla-n"></p>
+        <p class="paso-t" id="ancla-t"></p>
+        <p id="ancla-d"></p>
+      </div>
+      <div class="acciones acciones-iguales">
+        <button type="button" class="btn btn-sec" id="ancla-ant">Anterior</button>
+        <button type="button" class="btn btn-primario" id="ancla-sig">Siguiente</button>
+      </div>
+      <h2>Texto de la práctica</h2>
+      <ol class="transcripcion" id="ancla-texto"></ol>
     </section>
 
     <!-- ÁNIMO -->
     <section id="v-animo" class="vista" aria-labelledby="t-animo" hidden>
       <h1 id="t-animo" tabindex="-1">Registrar mi ánimo</h1>
+      <p class="lead">Elige la opción que mejor describa cómo te sientes ahora. Tu respuesta no sale de este dispositivo.</p>
+      <p id="animo-ultimo" class="aviso" hidden></p>
       <form id="f-animo" novalidate>
         <fieldset class="grupo">
           <legend>¿Cómo te sientes ahora?</legend>
           <div class="animos">
-            <label class="animo"><input type="radio" name="animo" value="1"><span class="animo-c"><span class="animo-e" aria-hidden="true">😞</span><span class="animo-t">Muy mal</span></span></label>
-            <label class="animo"><input type="radio" name="animo" value="2"><span class="animo-c"><span class="animo-e" aria-hidden="true">🙁</span><span class="animo-t">Mal</span></span></label>
-            <label class="animo"><input type="radio" name="animo" value="3"><span class="animo-c"><span class="animo-e" aria-hidden="true">😐</span><span class="animo-t">Regular</span></span></label>
-            <label class="animo"><input type="radio" name="animo" value="4"><span class="animo-c"><span class="animo-e" aria-hidden="true">🙂</span><span class="animo-t">Bien</span></span></label>
-            <label class="animo"><input type="radio" name="animo" value="5"><span class="animo-c"><span class="animo-e" aria-hidden="true">😄</span><span class="animo-t">Muy bien</span></span></label>
+            <label class="animo a1"><input type="radio" name="animo" value="1"><span class="animo-c"><span class="animo-e" aria-hidden="true">😞</span><span class="animo-t">Muy mal</span></span></label>
+            <label class="animo a2"><input type="radio" name="animo" value="2"><span class="animo-c"><span class="animo-e" aria-hidden="true">🙁</span><span class="animo-t">Mal</span></span></label>
+            <label class="animo a3"><input type="radio" name="animo" value="3"><span class="animo-c"><span class="animo-e" aria-hidden="true">😐</span><span class="animo-t">Regular</span></span></label>
+            <label class="animo a4"><input type="radio" name="animo" value="4"><span class="animo-c"><span class="animo-e" aria-hidden="true">🙂</span><span class="animo-t">Bien</span></span></label>
+            <label class="animo a5"><input type="radio" name="animo" value="5"><span class="animo-c"><span class="animo-e" aria-hidden="true">😄</span><span class="animo-t">Muy bien</span></span></label>
           </div>
         </fieldset>
-        <div class="campo">
-          <label for="nota">Nota (opcional)</label>
-          <textarea id="nota" rows="3" maxlength="500" autocomplete="off"></textarea>
-        </div>
+        <details class="mas" id="mas">
+          <summary>Añadir factores y nota (opcional)</summary>
+          <fieldset class="grupo">
+            <legend class="leyenda-s">¿Qué influyó? (opcional)</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="factor" value="Sueño"><span>Sueño</span></label>
+              <label class="chip"><input type="checkbox" name="factor" value="Estudio"><span>Estudio</span></label>
+              <label class="chip"><input type="checkbox" name="factor" value="Familia"><span>Familia</span></label>
+              <label class="chip"><input type="checkbox" name="factor" value="Amigos"><span>Amigos</span></label>
+              <label class="chip"><input type="checkbox" name="factor" value="Ejercicio"><span>Ejercicio</span></label>
+              <label class="chip"><input type="checkbox" name="factor" value="Alimentación"><span>Alimentación</span></label>
+            </div>
+          </fieldset>
+          <div class="campo">
+            <label for="nota">Nota (opcional)</label>
+            <textarea id="nota" rows="2" maxlength="500" autocomplete="off"></textarea>
+          </div>
+        </details>
         <p id="animo-error" class="error" hidden></p>
         <div class="acciones">
           <button type="submit" class="btn btn-primario">Guardar</button>
@@ -143,8 +207,14 @@
           <li><span class="num" id="r-racha">0</span><span>días seguidos con registro</span></li>
           <li><span class="num" id="r-prac">0</span><span>prácticas completadas esta semana</span></li>
         </ul>
+        <p id="r-resumen" class="lead"></p>
         <h2>Ánimo de los últimos 7 días</h2>
+        <div id="grafico" class="grafico" aria-hidden="true"></div>
         <ul id="tabla-dias" class="dias" aria-label="Ánimo promedio por día, últimos siete días"></ul>
+        <div id="bloque-factores" hidden>
+          <h2>Lo que más acompañó tus registros</h2>
+          <p id="factores"></p>
+        </div>
         <h2>Últimos registros</h2>
         <ul id="ultimos" class="ultimos"></ul>
       </div>
@@ -188,10 +258,22 @@
         <label class="opcion"><input type="radio" name="tam" value="xlarge"><span>Muy grande</span></label>
       </fieldset>
 
+      <fieldset class="grupo">
+        <legend>Movimiento</legend>
+        <label class="opcion"><input type="checkbox" id="mov"><span>Reducir animaciones</span></label>
+      </fieldset>
+
+      <div id="bloque-instalar" hidden>
+        <h2>Instalar</h2>
+        <p>Instala la aplicación en tu dispositivo para abrirla como cualquier otra y usarla sin conexión.</p>
+        <div class="acciones"><button type="button" class="btn btn-primario" id="btn-instalar">Instalar aplicación</button></div>
+      </div>
+
       <h2>Privacidad</h2>
       <p id="priv-estado"></p>
       <div class="acciones acciones-iguales" id="priv-acc">
         <button type="button" class="btn btn-sec" id="priv-cambiar">Cambiar</button>
+        <button type="button" class="btn btn-sec" id="priv-exportar">Descargar mis registros</button>
         <button type="button" class="btn btn-sec" id="priv-borrar">Borrar mis registros</button>
       </div>
       <div id="priv-confirma" hidden>
@@ -205,16 +287,16 @@
       <h2>Acerca de este prototipo</h2>
       <p class="aviso"><strong>Es una herramienta de apoyo, no un tratamiento.</strong> No ofrece diagnóstico ni servicios clínicos. Si necesitas ayuda profesional, consulta a un profesional de la salud.</p>
       <p>Prototipo de diseño elaborado con apoyo de inteligencia artificial a partir de una evaluación de accesibilidad y usabilidad de aplicaciones de salud mental. Es una propuesta de diseño, no una solución comprobada.</p>
-      <p>Versión 0.1. Idioma: español.</p>
+      <p>Versión 0.2. Idioma: español.</p>
     </section>
   </main>
 
   <nav class="barra" aria-label="Principal">
     <ul>
-      <li><a href="#/inicio" data-nav="inicio"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ico"><path d="M12 3 3 10.500V21h6v-6h6v6h6V10.500Z" fill="currentColor"/></svg><span>Inicio</span></a></li>
-      <li><a href="#/animo" data-nav="animo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-3.500 7.500a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3Zm7 0a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3ZM12 18c-2.300 0-4.100-1.300-4.900-3h9.800c-.8 1.700-2.600 3-4.900 3Z" fill="currentColor"/></svg><span>Ánimo</span></a></li>
-      <li><a href="#/progreso" data-nav="progreso"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ico"><path d="M4 20V10h4v10Zm6 0V4h4v16Zm6 0v-7h4v7Z" fill="currentColor"/></svg><span>Progreso</span></a></li>
-      <li><a href="#/recordatorios" data-nav="recordatorios"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ico"><path d="M12 22a2.500 2.500 0 0 0 2.500-2.500h-5A2.500 2.500 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5.500-6.800V3.500a1.500 1.500 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z" fill="currentColor"/></svg><span>Recordatorios</span></a></li>
+      <li><a href="#/inicio" data-nav="inicio"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-inicio"/></svg><span>Inicio</span></a></li>
+      <li><a href="#/animo" data-nav="animo"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-animo"/></svg><span>Ánimo</span></a></li>
+      <li><a href="#/progreso" data-nav="progreso"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-progreso"/></svg><span>Progreso</span></a></li>
+      <li><a href="#/recordatorios" data-nav="recordatorios"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-aviso"/></svg><span>Recordatorios</span></a></li>
     </ul>
   </nav>
 </div>
