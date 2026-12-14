@@ -170,14 +170,31 @@
     for (var i = 0; i < c.fases.length; i++) { acum += c.fases[i][1]; if (t < acum) return c.fases[i][0]; }
     return c.fases[0][0];
   }
+  /* Fase en curso: nombre, cuántos segundos faltan para cambiar y cuál sigue. */
+  function faseInfo() {
+    var c = cfg(), ciclo = c.fases.reduce(function (a, f) { return a + f[1]; }, 0);
+    var t = (c.seg - P.resta) % ciclo, acum = 0;
+    for (var i = 0; i < c.fases.length; i++) {
+      acum += c.fases[i][1];
+      if (t < acum) { var s = c.fases[(i + 1) % c.fases.length]; return { n: c.fases[i][0], d: c.fases[i][1], r: acum - t, sig: s[0], sigD: s[1] }; }
+    }
+    return { n: c.fases[0][0], d: c.fases[0][1], r: c.fases[0][1], sig: c.fases[1][0], sigD: c.fases[1][1] };
+  }
+  function limpiarCuenta() { $('#cuenta').textContent = ''; $('#puntos').textContent = ''; $('#sig').textContent = ''; }
   function pintarPractica() {
     var c = cfg();
     $('#tiempo').textContent = fmt(P.resta);
     $('#anillo-p').style.strokeDashoffset = String(100 * (1 - P.resta / c.seg));
     if (P.corre) {
-      var f = P.pausa ? 'En pausa' : faseActual();
-      $('#fase').textContent = f;
-      if (!P.pausa && f !== P.faseAnt) { vibrar(); P.faseAnt = f; }
+      var fi = faseInfo();
+      $('#fase').textContent = P.pausa ? 'En pausa' : fi.n;
+      $('#cuenta').textContent = String(fi.r);
+      var pt = $('#puntos'); pt.textContent = '';
+      for (var k = 1; k <= fi.d; k++) {
+        pt.appendChild(el('span', '', 'w-4 h-4 rounded-full border-2 border-primary ' + (k <= fi.d - fi.r + 1 ? 'bg-primary' : 'bg-transparent')));
+      }
+      $('#sig').textContent = 'Después: ' + fi.sig + ' (' + fi.sigD + ' s)';
+      if (!P.pausa && fi.n !== P.faseAnt) { vibrar(); anunciar(fi.n + ', ' + fi.d + ' segundos.'); P.faseAnt = fi.n; }
     }
   }
   function vistaResp(id) {
@@ -186,7 +203,7 @@
     $('#t-resp').textContent = c.titulo; $('#resp-intro').textContent = c.intro;
     var ol = $('#resp-texto'); ol.textContent = '';
     c.texto.forEach(function (t, i) { ol.appendChild(itemTexto(i + 1, t)); });
-    $('#fase').textContent = 'Listo'; $('#tiempo').textContent = fmt(c.seg);
+    $('#fase').textContent = 'Listo'; $('#tiempo').textContent = fmt(c.seg); limpiarCuenta();
     $('#anillo-p').style.strokeDashoffset = '0';
     circ(false);
     $('#p-iniciar').hidden = false; $('#p-pausa').hidden = true; $('#p-detener').hidden = true;
@@ -219,7 +236,7 @@
   function terminarPractica() {
     window.clearInterval(P.tm); P.corre = false;
     datos.practicas.push({ t: Date.now(), id: P.id }); guardarDatos();
-    $('#fase').textContent = 'Práctica completada'; $('#tiempo').textContent = '0:00';
+    $('#fase').textContent = 'Práctica completada'; $('#tiempo').textContent = '0:00'; limpiarCuenta();
     $('#anillo-p').style.strokeDashoffset = '100';
     circ(false);
     $('#p-pausa').hidden = true; $('#p-detener').hidden = true;
@@ -230,7 +247,7 @@
     if (!P.corre) return;
     window.clearInterval(P.tm); P.corre = false; P.pausa = false;
     if (silencio === true) return;
-    $('#fase').textContent = 'Práctica detenida'; circ(false);
+    $('#fase').textContent = 'Práctica detenida'; limpiarCuenta(); circ(false);
     $('#p-pausa').hidden = true; $('#p-detener').hidden = true;
     $('#p-iniciar').hidden = false; $('#p-iniciar span:last-child').textContent = 'Comenzar';
     anunciar('Práctica detenida.'); $('#p-iniciar').focus();
