@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="auto" data-size="normal">
+<html lang="es-EC" class="light" data-size="normal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,362 +11,170 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/material-symbols-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen">
 <a class="skip" href="#contenido">Saltar al contenido</a>
-
-<!-- Iconos (decorativos) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M12 3 3 10.500V21h6v-6h6v6h6V10.500Z" fill="currentColor"/></symbol>
-    <symbol id="i-progreso" viewBox="0 0 24 24"><path d="M4 20V10h4v10Zm6 0V4h4v16Zm6 0v-7h4v7Z" fill="currentColor"/></symbol>
-    <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M12 22a2.500 2.500 0 0 0 2.500-2.500h-5A2.500 2.500 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5.500-6.800V3.500a1.500 1.500 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z" fill="currentColor"/></symbol>
-    <symbol id="i-aviso-no" viewBox="0 0 24 24"><path d="M12 22a2.500 2.500 0 0 0 2.500-2.500h-5A2.500 2.500 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5.500-6.800V3.500a1.500 1.500 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-respira" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></symbol>
-    <symbol id="i-viento" viewBox="0 0 24 24"><path d="M3 8h9.500a2.500 2.500 0 1 0-2.500-2.500M3 12h14.500a3 3 0 1 1-3 3M3 16h6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-cuadrado" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.200"/></symbol>
-    <symbol id="i-hoja" viewBox="0 0 24 24"><path d="M12 3c-4.500 3.500-6.500 6.800-6.500 9.500a6.500 6.500 0 0 0 13 0C18.500 9.800 16.500 6.500 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 20v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-luna" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800Z" fill="currentColor"/></symbol>
-    <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M3 6h9m4 0h5M3 12h3m4 0h11M3 18h11m4 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="14" cy="6" r="2.500" fill="currentColor"/><circle cx="8" cy="12" r="2.500" fill="currentColor"/><circle cx="16" cy="18" r="2.500" fill="currentColor"/></symbol>
-    <symbol id="i-ok" viewBox="0 0 24 24"><path d="M9 16.200 4.800 12l-1.400 1.400L9 19 21 7l-1.400-1.400Z" fill="currentColor"/></symbol>
-    <symbol id="i-der" viewBox="0 0 24 24"><path d="M10 6 8.600 7.400 13.200 12l-4.600 4.600L10 18l6-6Z" fill="currentColor"/></symbol>
-    <symbol id="i-izq" viewBox="0 0 24 24"><path d="M20 11H7.800l5.600-5.600L12 4l-8 8 8 8 1.400-1.400L7.800 13H20Z" fill="currentColor"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z" fill="currentColor"/></symbol>
-    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M6 19h4V5H6Zm8-14v14h4V5Z" fill="currentColor"/></symbol>
-    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
-    <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7ZM5 18v2h14v-2Z" fill="currentColor"/></symbol>
-    <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6ZM19 4h-3.500l-1-1h-5l-1 1H5v2h14Z" fill="currentColor"/></symbol>
-    <symbol id="i-candado" viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.100-9H8.900V6a3.100 3.100 0 0 1 6.200 0Z" fill="currentColor"/></symbol>
-    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2.500 4.500 5.500v5.800c0 4.700 3.100 8.600 7.500 10.200 4.400-1.600 7.500-5.500 7.500-10.200V5.500Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.800 12 2.300 2.300 4.200-4.400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><circle cx="12" cy="7.500" r="1.300" fill="currentColor"/></symbol>
-    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5.500l3.500 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-texto" viewBox="0 0 24 24"><path d="M4 7V5h11v2H10.500v11h-2.500V7Zm9 4h8v2h-3v6h-2v-6h-3Z" fill="currentColor"/></symbol>
-    <symbol id="i-mov" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M16.600 8.600 12 13.200 7.400 8.600 6 10l6 6 6-6Z" fill="currentColor"/></symbol>
-    <symbol id="c1" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><circle cx="12" cy="12" r="9.500"/><path d="m8 9 2.200 2.200M10.200 9 8 11.200m5.800-2.200 2.200 2.200M16 9l-2.200 2.200M8.300 17c1-2 2.200-3 3.700-3s2.700 1 3.700 3"/></g></symbol>
-    <symbol id="c2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><circle cx="12" cy="12" r="9.500"/><path d="M8.300 16.800c1-1.800 2.200-2.800 3.700-2.800s2.700 1 3.700 2.800"/></g><circle cx="9" cy="10" r="1.200" fill="currentColor"/><circle cx="15" cy="10" r="1.200" fill="currentColor"/></symbol>
-    <symbol id="c3" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><circle cx="12" cy="12" r="9.500"/><path d="M8.500 15.500h7"/></g><circle cx="9" cy="10" r="1.200" fill="currentColor"/><circle cx="15" cy="10" r="1.200" fill="currentColor"/></symbol>
-    <symbol id="c4" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><circle cx="12" cy="12" r="9.500"/><path d="M8.300 14c1 1.800 2.200 2.800 3.700 2.800s2.700-1 3.700-2.800"/></g><circle cx="9" cy="10" r="1.200" fill="currentColor"/><circle cx="15" cy="10" r="1.200" fill="currentColor"/></symbol>
-    <symbol id="c5" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.500"/><path d="M7.500 9.500c.6-1 1.800-1 2.400 0M14.100 9.500c.6-1 1.800-1 2.400 0"/><path d="M7.500 13.500h9c0 2.600-2 4.500-4.500 4.500s-4.500-1.900-4.500-4.500Z"/></g></symbol>
-  </defs>
-</svg>
-
-<div id="estado" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
-
-<!-- ============ INTRODUCCIÓN (3 pantallas, ver RD-14) ============ -->
-<div id="onboarding" hidden>
-  <main class="pantalla pantalla-ob">
-    <section id="ob-1" class="ob" aria-labelledby="ob-1-t" hidden>
-      <div class="progreso-ob" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
-      <svg class="ilustra" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="92" class="il-a"/><circle cx="100" cy="100" r="68" class="il-b"/><circle cx="100" cy="100" r="44" class="il-c"/><circle cx="100" cy="100" r="20" class="il-d"/></svg>
-      <p class="paso">Paso 1 de 3</p>
-      <h1 id="ob-1-t" tabindex="-1">Bienvenida</h1>
-      <p class="lead">Un espacio tranquilo con ejercicios de respiración y atención plena, un registro del ánimo y un resumen de tu progreso.</p>
-      <p class="aviso"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span><strong>Es una herramienta de apoyo, no un tratamiento.</strong> No reemplaza la atención de un profesional de la salud.</span></p>
-      <p>Puedes usarla sin crear una cuenta.</p>
-      <div class="acciones fondo">
-        <button type="button" class="btn btn-primario" data-ob-next>Continuar sin cuenta <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-der"/></svg></button>
-      </div>
-    </section>
-
-    <section id="ob-2" class="ob" aria-labelledby="ob-2-t" hidden>
-      <div class="progreso-ob" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></div>
-      <span class="tarjeta-i t-teal grande"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg></span>
-      <p class="paso">Paso 2 de 3</p>
-      <h1 id="ob-2-t" tabindex="-1">Tus registros</h1>
-      <p class="lead">Para mostrarte tu progreso, la aplicación puede guardar tus registros de ánimo y tus notas <strong>solo en este dispositivo</strong>. No se envían a ningún servidor.</p>
-      <p>Tú decides si se guardan. Puedes cambiarlo o borrar los registros cuando quieras, en Ajustes.</p>
-      <div class="acciones acciones-iguales fondo">
-        <button type="button" class="btn btn-primario" data-consent="si">Sí, guardar en este dispositivo</button>
-        <button type="button" class="btn btn-primario" data-consent="no">No guardar mis registros</button>
-      </div>
-    </section>
-
-    <section id="ob-3" class="ob" aria-labelledby="ob-3-t" hidden>
-      <div class="progreso-ob" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></div>
-      <p class="paso">Paso 3 de 3</p>
-      <h1 id="ob-3-t" tabindex="-1">¿Qué te gustaría trabajar? (opcional)</h1>
-      <fieldset class="grupo">
-        <legend class="visually-hidden">Enfoque inicial</legend>
-        <label class="opcion"><span class="tarjeta-i t-teal"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-hoja"/></svg></span><span class="opcion-t">Calmar la ansiedad</span><input type="radio" name="enfoque" value="Calmar la ansiedad"></label>
-        <label class="opcion"><span class="tarjeta-i t-indigo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-luna"/></svg></span><span class="opcion-t">Dormir mejor</span><input type="radio" name="enfoque" value="Dormir mejor"></label>
-        <label class="opcion"><span class="tarjeta-i t-terra"><svg class="ico" aria-hidden="true" focusable="false"><use href="#c4"/></svg></span><span class="opcion-t">Registrar cómo me siento</span><input type="radio" name="enfoque" value="Registrar cómo me siento"></label>
-      </fieldset>
-      <div class="acciones acciones-iguales fondo">
-        <button type="button" class="btn btn-primario" data-ob-fin>Continuar</button>
-        <button type="button" class="btn btn-primario" data-ob-omitir>Omitir</button>
-      </div>
-    </section>
-  </main>
-</div>
-
-<!-- ============ APLICACIÓN ============ -->
+<div id="estado" class="sr-only" role="status" aria-live="polite"></div>
+<div id="onboarding"><div id="ob-1" class="ob min-h-screen flex flex-col">
+<main class="flex-1 flex flex-col justify-between w-full max-w-md mx-auto px-margin py-space-lg">
+<header aria-label="Progreso de bienvenida" class="w-full flex items-center justify-between pt-space-sm pb-space-md">
+<div class="flex items-center gap-space-sm" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Paso 1 de 3"><span class="h-2 w-8 rounded-full bg-secondary"></span><span class="h-2 w-2 rounded-full bg-outline-variant"></span><span class="h-2 w-2 rounded-full bg-outline-variant"></span></div>
+<span class="font-label-md text-label-md text-on-surface-variant">1 / 3</span></header>
+<section class="flex-1 flex flex-col items-center justify-center py-space-md">
+<div aria-hidden="true" class="relative w-64 h-64 flex items-center justify-center mb-space-xl"><svg aria-hidden="true" focusable="false" class="w-full h-full animate-breathe" fill="none" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+<!-- Outer soft organic wave -->
+<path class="fill-secondary-fixed opacity-45" d="M130 16C192.96 16 244 67.04 244 130C244 192.96 192.96 244 130 244C67.04 244 16 192.96 16 130C16 67.04 67.04 16 130 16Z"></path>
+<!-- Gentle organic wave overlay -->
+<path class="fill-primary-fixed opacity-55" d="M28 148C56 112 94 168 134 136C174 104 206 146 232 122C240 168 202 228 132 232C62 236 22 184 28 148Z"></path>
+<!-- Concentric circles in deep indigo & soft teal -->
+<circle class="stroke-secondary opacity-25" cx="130" cy="130" r="88" stroke-width="2"></circle>
+<circle class="stroke-primary-container opacity-35" cx="130" cy="130" r="66" stroke-width="2.5"></circle>
+<circle class="fill-primary-container opacity-15" cx="130" cy="130" r="46"></circle>
+<circle class="fill-secondary opacity-90" cx="130" cy="130" r="32"></circle>
+<circle class="fill-primary-fixed" cx="130" cy="130" r="14"></circle>
+</svg></div>
+<div class="w-full text-center space-y-space-md px-space-sm">
+<h1 id="ob-1-t" tabindex="-1" class="font-display-lg-mobile text-display-lg-mobile text-on-surface">Bienvenida</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-sm mx-auto">Un espacio tranquilo pensado para acompañarte en tu vida universitaria, a tu ritmo y sin presiones.</p></div>
+<div class="mt-space-lg w-full max-w-sm bg-surface-container-low rounded px-space-md py-space-sm flex items-center justify-center gap-space-sm"><span class="material-symbols-outlined text-primary-container text-xl" aria-hidden="true">info</span><p class="font-label-md text-label-md text-on-surface-variant text-left">Es una herramienta de apoyo, no un tratamiento</p></div>
+</section>
+<footer class="w-full pt-space-lg pb-space-md"><button type="button" data-ob-next class="w-full min-h-[56px] rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg px-space-lg py-space-md shadow-sm hover:opacity-95 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary flex items-center justify-center gap-space-sm"><span>Continuar sin cuenta</span><span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span></button></footer>
+</main></div><div id="ob-2" class="ob min-h-screen flex flex-col" hidden>
+<div class="relative w-full max-w-md mx-auto min-h-screen flex flex-col justify-between px-margin py-space-lg overflow-hidden">
+<div aria-hidden="true" class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-primary-fixed/40 blur-3xl"></div>
+<div aria-hidden="true" class="pointer-events-none absolute top-1/3 -left-24 w-64 h-64 rounded-full bg-secondary-fixed/35 blur-3xl"></div>
+<header class="relative z-10 pt-space-sm"><div class="flex items-center justify-between gap-space-md mb-space-sm"><span class="font-label-md text-label-md text-on-surface-variant">2 / 3</span><span class="font-label-sm text-label-sm text-primary bg-primary-fixed/60 px-3 py-1 rounded-full">Privacidad</span></div>
+<div class="grid grid-cols-3 gap-space-sm" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="2" aria-label="Paso 2 de 3"><div class="h-1.5 rounded-full bg-primary-container"></div><div class="h-1.5 rounded-full bg-primary-container"></div><div class="h-1.5 rounded-full bg-surface-container-highest"></div></div></header>
+<main class="relative z-10 flex-1 flex flex-col justify-center py-space-lg">
+<div aria-hidden="true" class="w-16 h-16 rounded-lg bg-primary-fixed/70 text-primary flex items-center justify-center mb-space-lg ambient-card-shadow"><span class="material-symbols-outlined text-[32px]" aria-hidden="true">phonelink_lock</span></div>
+<h1 id="ob-2-t" tabindex="-1" class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-space-md">Tus registros</h1>
+<div class="space-y-space-md"><p class="font-body-lg text-body-lg text-on-surface">¿Quieres que la aplicación guarde tus registros en este teléfono? Todo lo que anotes se queda solo en este teléfono: nadie más puede verlo ni se envía a ningún servidor. Puedes cambiarlo después en Ajustes.</p>
+<div class="bg-surface-container-lowest rounded-lg p-space-md ambient-card-shadow border border-outline-variant/60 flex items-start gap-space-md"><span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">verified_user</span><p class="font-body-md text-body-md text-on-surface-variant">Es una herramienta de apoyo, no un tratamiento</p></div></div></main>
+<footer class="relative z-10 pb-space-md pt-space-md flex flex-col gap-space-md">
+<button type="button" data-consent="si" class="w-full min-h-[56px] px-space-lg py-space-md rounded-[22px] bg-surface-container-lowest text-primary font-label-lg text-label-lg flex items-center justify-center gap-space-sm border-2 border-primary-container hover:bg-surface-container-low active:scale-[0.98] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><span>Sí, guardar en este dispositivo</span></button>
+<button type="button" data-consent="no" class="w-full min-h-[56px] px-space-lg py-space-md rounded-[22px] bg-surface-container-lowest text-primary font-label-lg text-label-lg flex items-center justify-center gap-space-sm border-2 border-primary-container hover:bg-surface-container-low active:scale-[0.98] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><span>No guardar mis registros</span></button></footer>
+</div></div><div id="ob-3" class="ob min-h-screen flex flex-col" hidden>
+<main class="w-full max-w-md mx-auto flex-1 flex flex-col justify-between px-margin py-space-lg">
+<div class="flex flex-col gap-space-lg"><header aria-label="Progreso de bienvenida" class="flex flex-col gap-space-sm pt-space-xs"><div class="flex items-center justify-between"><span class="font-label-md text-label-md text-on-surface-variant">Paso 3 de 3</span><span class="font-label-md text-label-md text-primary font-semibold">3 / 3</span></div>
+<div class="grid grid-cols-3 gap-space-sm" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="3" aria-label="Paso 3 de 3"><div class="h-1.5 rounded-full bg-primary-container"></div><div class="h-1.5 rounded-full bg-primary-container"></div><div class="h-1.5 rounded-full bg-primary-container"></div></div></header>
+<section class="flex flex-col gap-space-xs pt-space-sm"><div class="flex items-baseline gap-space-sm flex-wrap"><h1 id="ob-3-t" tabindex="-1" class="font-display-lg-mobile text-display-lg-mobile text-on-surface">Enfoque</h1><span class="font-body-md text-body-md text-on-surface-variant">(Opcional)</span></div>
+<p class="font-body-md text-body-md text-on-surface-variant">Elige lo que más te gustaría priorizar hoy. Puedes cambiarlo cuando quieras.</p></section>
+<div role="radiogroup" aria-label="Opciones de enfoque" class="flex flex-col gap-space-md pt-space-xs"><label class="group w-full min-h-[72px] p-space-md rounded-[22px] bg-surface-container-lowest border border-outline ambient-card-shadow flex items-center justify-between gap-space-md text-left cursor-pointer transition-all duration-200 hover:bg-surface-container-low has-[:checked]:bg-primary-fixed/40 has-[:checked]:border-2 has-[:checked]:border-primary-container has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-[0.98]"><input type="radio" name="enfoque" value="Calmar la ansiedad" class="sr-only"><span class="flex items-center gap-space-md"><span class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">spa</span></span><span class="font-title-lg text-title-lg text-on-surface">Calmar la ansiedad</span></span><span class="w-7 h-7 rounded-full border-2 border-outline flex items-center justify-center shrink-0 group-has-[:checked]:bg-primary-container group-has-[:checked]:border-primary-container group-has-[:checked]:text-on-primary"><span class="material-symbols-outlined text-[18px] opacity-0 group-has-[:checked]:opacity-100" aria-hidden="true">check</span></span></label><label class="group w-full min-h-[72px] p-space-md rounded-[22px] bg-surface-container-lowest border border-outline ambient-card-shadow flex items-center justify-between gap-space-md text-left cursor-pointer transition-all duration-200 hover:bg-surface-container-low has-[:checked]:bg-primary-fixed/40 has-[:checked]:border-2 has-[:checked]:border-primary-container has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-[0.98]"><input type="radio" name="enfoque" value="Dormir mejor" class="sr-only"><span class="flex items-center gap-space-md"><span class="w-12 h-12 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">bedtime</span></span><span class="font-title-lg text-title-lg text-on-surface">Dormir mejor</span></span><span class="w-7 h-7 rounded-full border-2 border-outline flex items-center justify-center shrink-0 group-has-[:checked]:bg-primary-container group-has-[:checked]:border-primary-container group-has-[:checked]:text-on-primary"><span class="material-symbols-outlined text-[18px] opacity-0 group-has-[:checked]:opacity-100" aria-hidden="true">check</span></span></label><label class="group w-full min-h-[72px] p-space-md rounded-[22px] bg-surface-container-lowest border border-outline ambient-card-shadow flex items-center justify-between gap-space-md text-left cursor-pointer transition-all duration-200 hover:bg-surface-container-low has-[:checked]:bg-primary-fixed/40 has-[:checked]:border-2 has-[:checked]:border-primary-container has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-[0.98]"><input type="radio" name="enfoque" value="Registrar cómo me siento" class="sr-only"><span class="flex items-center gap-space-md"><span class="w-12 h-12 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span></span><span class="font-title-lg text-title-lg text-on-surface">Registrar cómo me siento</span></span><span class="w-7 h-7 rounded-full border-2 border-outline flex items-center justify-center shrink-0 group-has-[:checked]:bg-primary-container group-has-[:checked]:border-primary-container group-has-[:checked]:text-on-primary"><span class="material-symbols-outlined text-[18px] opacity-0 group-has-[:checked]:opacity-100" aria-hidden="true">check</span></span></label></div></div>
+<footer class="pt-space-xl pb-space-sm"><div class="grid grid-cols-2 gap-space-md">
+<button type="button" data-ob-omitir class="w-full min-h-[52px] px-space-md rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center hover:opacity-90 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Omitir</button>
+<button type="button" data-ob-fin class="w-full min-h-[52px] px-space-md rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center hover:opacity-90 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Continuar</button></div></footer>
+</main></div></div>
 <div id="app" hidden>
-  <header class="cabecera">
-    <span class="marca"><span class="marca-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-respira"/></svg></span>Bienestar</span>
-    <a class="btn btn-tonal btn-ajustes" href="#/ajustes" id="btn-ajustes">
-      <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-ajustes"/></svg>
-      <span>Ajustes</span>
-    </a>
-  </header>
-
-  <main id="contenido" class="pantalla">
-
-    <!-- INICIO -->
-    <section id="v-inicio" class="vista" aria-labelledby="t-inicio" hidden>
-      <h1 id="t-inicio" tabindex="-1">Inicio</h1>
-      <div class="hero">
-        <p id="kicker" class="hero-kicker"></p>
-        <h2 id="saludo" class="hero-titulo">Hola, ¿cómo te sientes hoy?</h2>
-        <p id="enfoque-l" class="hero-enfoque" hidden></p>
-        <ul class="hoy" aria-label="Tu día">
-          <li id="hoy-animo"></li>
-          <li id="hoy-practica"></li>
-        </ul>
-        <a class="btn btn-hero" id="hero-cta" href="#/animo">Registrar mi ánimo</a>
-      </div>
-      <ul class="lista-acciones">
-        <li><a class="tarjeta" href="#/practica"><span class="tarjeta-i t-teal"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-viento"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Práctica guiada</span><span class="tarjeta-d">Respiración y atención plena, de 1 a 3 minutos</span></span><svg class="ico chev" aria-hidden="true" focusable="false"><use href="#i-der"/></svg></a></li>
-        <li><a class="tarjeta" href="#/animo"><span class="tarjeta-i t-indigo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#c4"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Registrar mi ánimo</span><span class="tarjeta-d">Anota cómo te sientes, en tres toques</span></span><svg class="ico chev" aria-hidden="true" focusable="false"><use href="#i-der"/></svg></a></li>
-        <li><a class="tarjeta" href="#/progreso"><span class="tarjeta-i t-terra"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-progreso"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Progreso</span><span class="tarjeta-d">Revisa tus registros de la semana</span></span><svg class="ico chev" aria-hidden="true" focusable="false"><use href="#i-der"/></svg></a></li>
-        <li><a class="tarjeta" href="#/recordatorios"><span class="tarjeta-i t-teal"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-aviso"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Recordatorios</span><span class="tarjeta-d">Un aviso diario a tu hora</span></span><svg class="ico chev" aria-hidden="true" focusable="false"><use href="#i-der"/></svg></a></li>
-        <li><a class="tarjeta" href="#/ajustes"><span class="tarjeta-i t-indigo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-luna"/></svg></span><span class="tarjeta-x"><span class="tarjeta-t">Modo oscuro</span><span class="tarjeta-d">Claro, oscuro o automático</span></span><svg class="ico chev" aria-hidden="true" focusable="false"><use href="#i-der"/></svg></a></li>
-      </ul>
-    </section>
-
-    <!-- PRÁCTICA GUIADA: biblioteca -->
-    <section id="v-practica" class="vista" aria-labelledby="t-practica" hidden>
-      <h1 id="t-practica" tabindex="-1">Práctica guiada</h1>
-      <p class="lead">Elige una práctica breve. Todas tienen el texto completo a la vista y puedes pausarlas o detenerlas cuando quieras.</p>
-      <ul class="lista-acciones">
-        <li class="tarjeta tarjeta-pr">
-          <div class="pr-fila"><span class="tarjeta-i t-teal"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-viento"/></svg></span><div class="pr-tit"><h2>Respiración guiada</h2><span class="insignia">1 minuto</span></div></div>
-          <p>Un ritmo suave de inhalación y exhalación para soltar la tensión: inhala 4, sostén 2, exhala 6.</p>
-          <a class="btn btn-primario" href="#/practica/respiracion?inicio" aria-label="Comenzar respiración guiada"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Comenzar</a>
-        </li>
-        <li class="tarjeta tarjeta-pr">
-          <div class="pr-fila"><span class="tarjeta-i t-indigo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cuadrado"/></svg></span><div class="pr-tit"><h2>Respiración cuadrada</h2><span class="insignia">2 minutos</span></div></div>
-          <p>Inhala, sostén, exhala y descansa en cuatro tiempos iguales para recuperar el enfoque.</p>
-          <a class="btn btn-primario" href="#/practica/cuadrada?inicio" aria-label="Comenzar respiración cuadrada"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Comenzar</a>
-        </li>
-        <li class="tarjeta tarjeta-pr">
-          <div class="pr-fila"><span class="tarjeta-i t-terra"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-hoja"/></svg></span><div class="pr-tit"><h2>Anclaje <span class="nb">5-4-3-2-1</span></h2><span class="insignia">3 minutos</span></div></div>
-          <p>Conecta con tus cinco sentidos, paso a paso, para volver al momento presente.</p>
-          <a class="btn btn-primario" href="#/practica/anclaje" aria-label="Comenzar anclaje 5-4-3-2-1"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Comenzar</a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- PRÁCTICA: respiración (temporizador) -->
-    <section id="v-resp" class="vista" aria-labelledby="t-resp" hidden>
-      <p class="migas"><a href="#/practica"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-izq"/></svg>Volver a Práctica guiada</a></p>
-      <h1 id="t-resp" tabindex="-1">Respiración guiada</h1>
-      <p id="resp-intro"></p>
-      <div class="respiracion" id="resp">
-        <div class="anillo">
-          <svg viewBox="0 0 120 120" focusable="false" aria-hidden="true"><circle class="anillo-f" cx="60" cy="60" r="54"/><circle class="anillo-p" id="anillo-p" cx="60" cy="60" r="54" pathLength="100"/></svg>
-          <div class="circulo" id="circulo" aria-hidden="true"></div>
-          <p class="fase" id="fase">Listo para comenzar</p>
-        </div>
-        <p class="tiempo">Tiempo restante: <strong id="tiempo">1:00</strong></p>
-      </div>
-      <div class="acciones acciones-iguales">
-        <button type="button" class="btn btn-primario" id="p-iniciar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span>Comenzar</span></button>
-        <button type="button" class="btn btn-tonal" id="p-pausa" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pausa"/></svg><span>Pausar</span></button>
-        <button type="button" class="btn btn-tonal" id="p-detener" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-stop"/></svg><span>Detener</span></button>
-      </div>
-      <div class="bloque">
-        <h2>Texto de la práctica</h2>
-        <ol class="transcripcion" id="resp-texto"></ol>
-      </div>
-    </section>
-
-    <!-- PRÁCTICA: anclaje (paso a paso) -->
-    <section id="v-ancla" class="vista" aria-labelledby="t-ancla" hidden>
-      <p class="migas"><a href="#/practica"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-izq"/></svg>Volver a Práctica guiada</a></p>
-      <h1 id="t-ancla" tabindex="-1">Anclaje <span class="nb">5-4-3-2-1</span></h1>
-      <p>Lleva la atención al presente nombrando lo que percibes. Avanza a tu ritmo.</p>
-      <div class="paso-ancla" id="ancla-paso">
-        <p class="paso" id="ancla-n"></p>
-        <p class="paso-t" id="ancla-t"></p>
-        <p id="ancla-d"></p>
-      </div>
-      <div class="acciones acciones-iguales">
-        <button type="button" class="btn btn-tonal" id="ancla-ant">Anterior</button>
-        <button type="button" class="btn btn-primario" id="ancla-sig">Siguiente</button>
-      </div>
-      <div class="bloque">
-        <h2>Texto de la práctica</h2>
-        <ol class="transcripcion" id="ancla-texto"></ol>
-      </div>
-    </section>
-
-    <!-- ÁNIMO -->
-    <section id="v-animo" class="vista" aria-labelledby="t-animo" hidden>
-      <h1 id="t-animo" tabindex="-1">Registrar mi ánimo</h1>
-      <p class="lead">Elige la opción que mejor describa cómo te sientes ahora. Tu respuesta no sale de este dispositivo.</p>
-      <p id="animo-ultimo" class="aviso" hidden></p>
-      <form id="f-animo" novalidate>
-        <fieldset class="grupo">
-          <legend>¿Cómo te sientes ahora?</legend>
-          <div class="animos">
-            <label class="animo a1"><input type="radio" name="animo" value="1"><span class="animo-c"><svg class="cara" aria-hidden="true" focusable="false"><use href="#c1"/></svg><span class="animo-t">Muy mal</span></span></label>
-            <label class="animo a2"><input type="radio" name="animo" value="2"><span class="animo-c"><svg class="cara" aria-hidden="true" focusable="false"><use href="#c2"/></svg><span class="animo-t">Mal</span></span></label>
-            <label class="animo a3"><input type="radio" name="animo" value="3"><span class="animo-c"><svg class="cara" aria-hidden="true" focusable="false"><use href="#c3"/></svg><span class="animo-t">Regular</span></span></label>
-            <label class="animo a4"><input type="radio" name="animo" value="4"><span class="animo-c"><svg class="cara" aria-hidden="true" focusable="false"><use href="#c4"/></svg><span class="animo-t">Bien</span></span></label>
-            <label class="animo a5"><input type="radio" name="animo" value="5"><span class="animo-c"><svg class="cara" aria-hidden="true" focusable="false"><use href="#c5"/></svg><span class="animo-t">Muy bien</span></span></label>
-          </div>
-        </fieldset>
-        <details class="mas" id="mas">
-          <summary><span>Añadir factores y nota (opcional)</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mas"/></svg></summary>
-          <fieldset class="grupo">
-            <legend class="leyenda-s">¿Qué influyó? (opcional)</legend>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="factor" value="Sueño"><span>Sueño</span></label>
-              <label class="chip"><input type="checkbox" name="factor" value="Estudio"><span>Estudio</span></label>
-              <label class="chip"><input type="checkbox" name="factor" value="Familia"><span>Familia</span></label>
-              <label class="chip"><input type="checkbox" name="factor" value="Amigos"><span>Amigos</span></label>
-              <label class="chip"><input type="checkbox" name="factor" value="Ejercicio"><span>Ejercicio</span></label>
-              <label class="chip"><input type="checkbox" name="factor" value="Alimentación"><span>Alimentación</span></label>
-            </div>
-          </fieldset>
-          <div class="campo">
-            <label for="nota">Nota (opcional)</label>
-            <textarea id="nota" rows="2" maxlength="500" autocomplete="off"></textarea>
-          </div>
-        </details>
-        <p id="animo-error" class="error" hidden></p>
-        <div class="acciones">
-          <button type="submit" class="btn btn-primario">Guardar</button>
-        </div>
-      </form>
-      <p id="animo-confirma" class="confirma" hidden></p>
-    </section>
-
-    <!-- PROGRESO -->
-    <section id="v-progreso" class="vista" aria-labelledby="t-progreso" hidden>
-      <h1 id="t-progreso" tabindex="-1">Progreso</h1>
-      <p id="prog-vacio" class="aviso" hidden></p>
-      <div id="prog-datos">
-        <h2>Tu semana</h2>
-        <ul class="resumen">
-          <li><span class="num" id="r-regs">0</span><span>registros de ánimo</span></li>
-          <li><span class="num" id="r-racha">0</span><span>días seguidos</span></li>
-          <li><span class="num" id="r-prac">0</span><span>prácticas hechas</span></li>
-        </ul>
-        <p id="r-resumen" class="lead"></p>
-        <div class="bloque">
-          <h2>Ánimo de los últimos 7 días</h2>
-          <div id="grafico" class="grafico" aria-hidden="true"></div>
-          <ul id="tabla-dias" class="dias" aria-label="Ánimo promedio por día, últimos siete días"></ul>
-        </div>
-        <div id="bloque-factores" class="bloque" hidden>
-          <h2>Lo que más acompañó tus registros</h2>
-          <p id="factores"></p>
-        </div>
-        <div class="bloque">
-          <h2>Últimos registros</h2>
-          <ul id="ultimos" class="ultimos"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- RECORDATORIOS -->
-    <section id="v-recordatorios" class="vista" aria-labelledby="t-recordatorios" hidden>
-      <h1 id="t-recordatorios" tabindex="-1">Recordatorios</h1>
-      <div class="bloque">
-        <div class="fila-interruptor">
-          <button type="button" role="switch" aria-checked="false" id="sw-rec" class="interruptor"><span class="interruptor-nombre">Recordatorio diario</span><span class="interruptor-estado" id="sw-rec-t" aria-hidden="true">Desactivado</span></button>
-        </div>
-        <div class="campo">
-          <label for="hora-rec">Hora del recordatorio</label>
-          <input type="time" id="hora-rec" value="20:00">
-        </div>
-      </div>
-      <div class="bloque estado-av">
-        <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-aviso-no"/></svg>
-        <div>
-          <p id="perm-estado"></p>
-          <p id="perm-expl"></p>
-          <div class="acciones">
-            <button type="button" class="btn btn-primario" id="perm-pedir" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-aviso"/></svg>Permitir avisos</button>
-            <button type="button" class="btn btn-tonal" id="perm-probar" hidden>Probar un aviso ahora</button>
-          </div>
-        </div>
-      </div>
-      <p class="nota-proto">En este prototipo el aviso se muestra mientras la aplicación está abierta.</p>
-    </section>
-
-    <!-- AJUSTES -->
-    <section id="v-ajustes" class="vista" aria-labelledby="t-ajustes" hidden>
-      <h1 id="t-ajustes" tabindex="-1">Ajustes</h1>
-
-      <fieldset class="grupo bloque" id="g-modo">
-        <legend><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-luna"/></svg>Modo oscuro</legend>
-        <div class="segmentos">
-          <label class="seg"><input type="radio" name="tema" value="light"><span>Claro</span></label>
-          <label class="seg"><input type="radio" name="tema" value="dark"><span>Oscuro</span></label>
-          <label class="seg"><input type="radio" name="tema" value="auto"><span>Automático (según el dispositivo)</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="grupo bloque">
-        <legend><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-texto"/></svg>Tamaño del texto</legend>
-        <div class="segmentos">
-          <label class="seg"><input type="radio" name="tam" value="normal"><span>Normal</span></label>
-          <label class="seg"><input type="radio" name="tam" value="large"><span>Grande</span></label>
-          <label class="seg"><input type="radio" name="tam" value="xlarge"><span>Muy grande</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="grupo bloque">
-        <legend><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mov"/></svg>Movimiento</legend>
-        <label class="opcion opcion-s"><input type="checkbox" id="mov"><span class="opcion-t">Reducir animaciones</span></label>
-      </fieldset>
-
-      <div id="bloque-instalar" class="bloque" hidden>
-        <h2>Instalar</h2>
-        <p>Instala la aplicación en tu dispositivo para abrirla como cualquier otra y usarla sin conexión.</p>
-        <div class="acciones"><button type="button" class="btn btn-primario" id="btn-instalar">Instalar aplicación</button></div>
-      </div>
-
-      <div class="bloque">
-        <h2><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg>Privacidad</h2>
-        <p id="priv-estado"></p>
-        <div class="acciones pila" id="priv-acc">
-          <button type="button" class="btn btn-tonal" id="priv-cambiar">Cambiar</button>
-          <button type="button" class="btn btn-primario" id="priv-exportar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bajar"/></svg>Descargar mis registros</button>
-          <button type="button" class="btn btn-peligro" id="priv-borrar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-borrar"/></svg>Borrar mis registros</button>
-        </div>
-        <div id="priv-confirma" hidden>
-          <p>Se borrarán todos tus registros de este dispositivo. No se puede deshacer.</p>
-          <div class="acciones acciones-iguales">
-            <button type="button" class="btn btn-primario" id="priv-borrar-si">Sí, borrar</button>
-            <button type="button" class="btn btn-primario" id="priv-borrar-no">Cancelar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="bloque">
-        <h2><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Acerca de este prototipo</h2>
-        <p><strong>Es una herramienta de apoyo, no un tratamiento.</strong> No ofrece diagnóstico ni servicios clínicos. Si necesitas ayuda profesional, consulta a un profesional de la salud.</p>
-        <p>Prototipo de diseño elaborado con apoyo de inteligencia artificial (diseño de pantallas con Google Stitch y programación con Claude) a partir de una evaluación de accesibilidad y usabilidad de aplicaciones de salud mental. Es una propuesta de diseño, no una solución comprobada.</p>
-        <p>Versión 0.3. Idioma: español.</p>
-      </div>
-    </section>
-  </main>
-
-  <nav class="barra" aria-label="Principal">
-    <ul>
-      <li><a href="#/inicio" data-nav="inicio"><span class="ind"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-inicio"/></svg></span><span class="lbl">Inicio</span></a></li>
-      <li><a href="#/animo" data-nav="animo"><span class="ind"><svg aria-hidden="true" focusable="false" class="ico"><use href="#c4"/></svg></span><span class="lbl">Ánimo</span></a></li>
-      <li><a href="#/progreso" data-nav="progreso"><span class="ind"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-progreso"/></svg></span><span class="lbl">Progreso</span></a></li>
-      <li><a href="#/recordatorios" data-nav="recordatorios"><span class="ind"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-aviso"/></svg></span><span class="lbl">Recordatorios</span></a></li>
-    </ul>
-  </nav>
+<div id="v-inicio" class="vista" hidden><header class="sticky top-0 z-40 bg-surface-container-low dark:bg-inverse-surface shadow-sm dark:shadow-none"><div class="flex flex-wrap justify-between items-center w-full px-margin py-space-sm max-w-md mx-auto gap-space-sm"><div class="flex items-center gap-space-sm flex-1 min-w-min"><span aria-hidden="true" class="chev flex items-center justify-center w-12 h-12 shrink-0 text-primary"><span class="material-symbols-outlined" aria-hidden="true">self_improvement</span></span><h1  tabindex="-1" class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface">Inicio</h1></div><a href="#/ajustes" class="ml-auto flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-2 py-1 rounded-xl hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary text-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">settings</span><span class="font-label-sm text-label-sm">Ajustes</span></a></div></header>
+<main class="con-nav w-full max-w-md mx-auto px-margin pt-space-lg space-y-space-lg">
+<section aria-labelledby="saludo" class="rounded-[24px] bg-gradient-to-br from-[#204195] to-[#0b5c55] dark:from-[#1b2b66] dark:to-[#0a4540] p-space-lg text-white ambient-shadow">
+<div class="space-y-space-md"><div><p id="kicker" class="font-label-md text-label-md text-[#aaf0e6]">Espacio de calma</p>
+<h2 id="saludo" class="font-display-lg-mobile text-display-lg-mobile mt-space-xs">Hola, ¿cómo te sientes hoy?</h2>
+<p id="enfoque-l" class="font-body-md text-body-md mt-space-xs text-white" hidden></p></div>
+<div class="flex flex-wrap gap-space-sm">
+<p class="inline-flex items-center gap-space-sm bg-white/15 rounded-full px-3.5 py-2 min-h-[40px]"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sentiment_satisfied</span><span id="hoy-animo" class="font-label-md text-label-md">Ánimo de hoy: pendiente</span></p>
+<p class="inline-flex items-center gap-space-sm bg-white/15 rounded-full px-3.5 py-2 min-h-[40px]"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">spa</span><span id="hoy-practica" class="font-label-md text-label-md">Práctica de hoy: pendiente</span></p></div>
+<div class="pt-space-xs"><a id="hero-cta" href="#/animo" class="w-full min-h-[48px] rounded-xl bg-white text-[#00433d] dark:bg-[#b4c5ff] dark:text-[#00174c] font-label-lg text-label-lg px-space-lg py-3 flex items-center justify-center gap-space-sm shadow-sm active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><span class="material-symbols-outlined" aria-hidden="true">add_reaction</span><span id="hero-cta-t">Registrar mi ánimo</span></a></div></div></section>
+<section aria-label="Acciones rápidas" class="space-y-space-sm"><a href="#/practica"  class="w-full text-left bg-surface-container-lowest dark:border dark:border-outline-variant rounded-[20px] p-space-md min-h-[72px] flex flex-wrap items-center gap-space-md ambient-shadow hover:bg-surface-container active:scale-[0.99] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><div class="w-12 h-12 rounded-2xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">self_improvement</span></div><div class="flex-[1_1_8rem] min-w-0"><h3 class="font-title-lg text-title-lg text-on-surface">Práctica guiada</h3><p class="font-body-md text-body-md text-on-surface-variant">Respiración consciente de 1 a 3 minutos</p></div><div class="chev text-on-surface-variant shrink-0"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></div></a><a href="#/animo"  class="w-full text-left bg-surface-container-lowest dark:border dark:border-outline-variant rounded-[20px] p-space-md min-h-[72px] flex flex-wrap items-center gap-space-md ambient-shadow hover:bg-surface-container active:scale-[0.99] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><div class="w-12 h-12 rounded-2xl bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">mood</span></div><div class="flex-[1_1_8rem] min-w-0"><h3 class="font-title-lg text-title-lg text-on-surface">Registrar mi ánimo</h3><p class="font-body-md text-body-md text-on-surface-variant">Anota cómo te sientes en este momento</p></div><div class="chev text-on-surface-variant shrink-0"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></div></a><a href="#/progreso"  class="w-full text-left bg-surface-container-lowest dark:border dark:border-outline-variant rounded-[20px] p-space-md min-h-[72px] flex flex-wrap items-center gap-space-md ambient-shadow hover:bg-surface-container active:scale-[0.99] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><div class="w-12 h-12 rounded-2xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">insights</span></div><div class="flex-[1_1_8rem] min-w-0"><h3 class="font-title-lg text-title-lg text-on-surface">Progreso</h3><p class="font-body-md text-body-md text-on-surface-variant">Revisa tu evolución semanal y rachas</p></div><div class="chev text-on-surface-variant shrink-0"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></div></a><a href="#/recordatorios"  class="w-full text-left bg-surface-container-lowest dark:border dark:border-outline-variant rounded-[20px] p-space-md min-h-[72px] flex flex-wrap items-center gap-space-md ambient-shadow hover:bg-surface-container active:scale-[0.99] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><div class="w-12 h-12 rounded-2xl bg-primary-fixed-dim/50 text-on-primary-fixed-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">notifications</span></div><div class="flex-[1_1_8rem] min-w-0"><h3 class="font-title-lg text-title-lg text-on-surface">Recordatorios</h3><p class="font-body-md text-body-md text-on-surface-variant">Configura un aviso diario a tu hora</p></div><div class="chev text-on-surface-variant shrink-0"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></div></a>
+<button type="button" role="switch" aria-checked="false" id="sw-oscuro" class="group w-full text-left bg-surface-container-lowest dark:border dark:border-outline-variant rounded-[20px] p-space-md min-h-[72px] flex flex-wrap items-center gap-space-md ambient-shadow hover:bg-surface-container active:scale-[0.99] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-high text-on-surface flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">dark_mode</span></div>
+<div class="flex-[1_1_8rem] min-w-0"><h3 id="sw-oscuro-t" class="font-title-lg text-title-lg text-on-surface">Modo oscuro</h3><p id="sw-oscuro-d" class="font-body-md text-body-md text-on-surface-variant">Reduce el brillo en ambientes nocturnos</p></div>
+<div aria-hidden="true" class="chev w-12 h-7 rounded-full bg-surface-container-highest border border-outline group-aria-checked:bg-primary-container group-aria-checked:border-primary-container p-1 flex items-center shrink-0 transition-colors duration-200"><div class="w-5 h-5 rounded-full bg-outline group-aria-checked:bg-white group-aria-checked:translate-x-5 transition-transform duration-200"></div></div></button>
+</section></main></div>
+<div id="v-practica" class="vista" hidden><header class="sticky top-0 z-40 bg-surface-container-low dark:bg-inverse-surface shadow-sm dark:shadow-none"><div class="flex flex-wrap justify-between items-center w-full px-margin py-space-sm max-w-md mx-auto gap-space-sm"><div class="flex items-center gap-space-sm flex-1 min-w-min"><a href="#/inicio" class="ml-auto flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-2 py-1 rounded-xl hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary text-on-surface"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span class="font-label-sm text-label-sm">Volver</span></a><h1  tabindex="-1" class="text-headline-sm font-headline-sm font-bold tracking-tight text-on-surface">Práctica guiada</h1></div><a href="#/ajustes" class="ml-auto flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-2 py-1 rounded-xl hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary text-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">settings</span><span class="font-label-sm text-label-sm">Ajustes</span></a></div></header>
+<main class="con-nav w-full max-w-md mx-auto px-margin pt-space-lg">
+<section class="mb-space-lg"><h2 class="font-headline-md text-headline-md text-on-surface mb-space-xs">Tómate un respiro</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Elige una práctica breve para calmar tu mente entre clases y exámenes. Todas tienen el texto completo a la vista y puedes pausarlas o detenerlas cuando quieras.</p></section>
+<ul class="flex flex-col gap-space-md"><li><article class="bg-surface-container-lowest rounded-[24px] p-space-lg ambient-card-shadow dark:border dark:border-outline-variant flex flex-col gap-space-md"><div class="flex flex-wrap items-center gap-space-md"><div class="w-12 h-12 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[26px]" aria-hidden="true">air</span></div><div class="flex-[1_1_9rem] min-w-0"><h3 class="font-headline-sm text-headline-sm text-on-surface">Respiración guiada</h3><span class="inline-flex items-center mt-1 px-3 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">1 minuto</span></div></div><p class="font-body-md text-body-md text-on-surface-variant">Sigue un ritmo suave de inhalación y exhalación para soltar la tensión acumulada en pocos segundos.</p><div class="pt-space-xs"><a href="#/practica/respiracion?inicio" aria-label="Comenzar respiración guiada" class="w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-primary-container text-on-primary hover:opacity-90"><span class="material-symbols-outlined fill" aria-hidden="true">play_arrow</span><span>Comenzar</span></a></div></article></li><li><article class="bg-surface-container-lowest rounded-[24px] p-space-lg ambient-card-shadow dark:border dark:border-outline-variant flex flex-col gap-space-md"><div class="flex flex-wrap items-center gap-space-md"><div class="w-12 h-12 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[26px]" aria-hidden="true">crop_square</span></div><div class="flex-[1_1_9rem] min-w-0"><h3 class="font-headline-sm text-headline-sm text-on-surface">Respiración cuadrada</h3><span class="inline-flex items-center mt-1 px-3 py-1 rounded-full bg-secondary-fixed/70 text-on-secondary-fixed-variant font-label-sm text-label-sm">2 minutos</span></div></div><p class="font-body-md text-body-md text-on-surface-variant">Inhala, sostén, exhala y descansa en tiempos iguales de cuatro segundos para recuperar tu enfoque.</p><div class="pt-space-xs"><a href="#/practica/cuadrada?inicio" aria-label="Comenzar respiración cuadrada" class="w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-primary-container text-on-primary hover:opacity-90"><span class="material-symbols-outlined fill" aria-hidden="true">play_arrow</span><span>Comenzar</span></a></div></article></li><li><article class="bg-surface-container-lowest rounded-[24px] p-space-lg ambient-card-shadow dark:border dark:border-outline-variant flex flex-col gap-space-md"><div class="flex flex-wrap items-center gap-space-md"><div class="w-12 h-12 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[26px]" aria-hidden="true">spa</span></div><div class="flex-[1_1_9rem] min-w-0"><h3 class="font-headline-sm text-headline-sm text-on-surface">Anclaje <span class="whitespace-nowrap">5-4-3-2-1</span></h3><span class="inline-flex items-center mt-1 px-3 py-1 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed-variant font-label-sm text-label-sm">3 minutos</span></div></div><p class="font-body-md text-body-md text-on-surface-variant">Conecta con tus cinco sentidos para volver al momento presente cuando sientas ansiedad o sobrecarga.</p><div class="pt-space-xs"><a href="#/practica/anclaje" aria-label="Comenzar anclaje 5-4-3-2-1" class="w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-primary-container text-on-primary hover:opacity-90"><span class="material-symbols-outlined fill" aria-hidden="true">play_arrow</span><span>Comenzar</span></a></div></article></li></ul></main></div>
+<div id="v-resp" class="vista" hidden><header class="sticky top-0 z-40 bg-surface-container-low dark:bg-inverse-surface shadow-sm dark:shadow-none"><div class="flex flex-wrap justify-between items-center w-full px-margin py-space-sm max-w-md mx-auto gap-space-sm"><div class="flex items-center gap-space-sm flex-1 min-w-min"><a href="#/practica" class="ml-auto flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-2 py-1 rounded-xl hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary text-on-surface"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span class="font-label-sm text-label-sm">Volver</span></a><h1 id="t-resp" tabindex="-1" class="text-headline-sm font-headline-sm font-bold tracking-tight text-on-surface">Respiración guiada</h1></div><a href="#/ajustes" class="ml-auto flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-2 py-1 rounded-xl hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary text-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">settings</span><span class="font-label-sm text-label-sm">Ajustes</span></a></div></header>
+<main class="con-nav w-full max-w-md mx-auto px-margin pt-space-lg flex flex-col gap-space-lg">
+<p id="resp-intro" class="font-body-md text-body-md text-on-surface-variant"></p>
+<section aria-label="Guía visual de respiración" class="flex flex-col items-center justify-center pt-space-sm pb-space-sm">
+<div class="relative w-[min(16rem,80%)] aspect-square flex items-center justify-center">
+<svg aria-hidden="true" focusable="false" class="w-full h-full -rotate-90 absolute inset-0" viewBox="0 0 220 220"><defs><linearGradient id="gAnillo" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0%" stop-color="#3c5aae"/><stop offset="100%" stop-color="#0b5c55"/></linearGradient></defs>
+<circle cx="110" cy="110" r="98" fill="none" class="stroke-surface-container-highest" stroke-width="10"/>
+<circle id="anillo-p" cx="110" cy="110" r="98" fill="none" stroke="url(#gAnillo)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" class="dark:stroke-[#8ed3ca]"/></svg>
+<div id="circulo" class="circulo absolute w-[68%] aspect-square rounded-full bg-primary-fixed flex items-center justify-center shadow-sm"><div class="w-[82%] aspect-square rounded-full bg-primary-container flex items-center justify-center px-2 text-center"><span id="fase" aria-hidden="true" class="font-headline-sm text-headline-sm text-on-primary tracking-tight">Listo</span></div></div></div>
+<p class="mt-space-md text-center font-body-lg text-body-lg text-on-surface-variant">Tiempo restante: <strong id="tiempo" class="font-label-lg text-label-lg text-on-surface">1:00</strong></p></section>
+<section aria-label="Controles de sesión" class="grid grid-cols-2 gap-space-sm w-full">
+<button type="button" id="p-iniciar" class="col-span-2 w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-primary-container text-on-primary hover:opacity-90"><span class="material-symbols-outlined fill" aria-hidden="true">play_arrow</span><span>Comenzar</span></button>
+<button type="button" id="p-pausa" hidden class="w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-primary-fixed text-on-primary-fixed hover:opacity-90"><span class="material-symbols-outlined fill" aria-hidden="true">pause</span><span>Pausar</span></button>
+<button type="button" id="p-detener" hidden class="w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-surface-container-high text-on-surface hover:opacity-90"><span class="material-symbols-outlined fill" aria-hidden="true">stop</span><span>Detener</span></button></section>
+<section aria-labelledby="transcript-title" class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm dark:border dark:border-outline-variant"><h2 id="transcript-title" class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Texto de la práctica</h2><ol id="resp-texto" class="space-y-space-md"></ol></section>
+</main></div>
+<div id="v-ancla" class="vista" hidden><header class="sticky top-0 z-40 bg-surface-container-low dark:bg-inverse-surface shadow-sm dark:shadow-none"><div class="flex flex-wrap justify-between items-center w-full px-margin py-space-sm max-w-md mx-auto gap-space-sm"><div class="flex items-center gap-space-sm flex-1 min-w-min"><a href="#/practica" class="ml-auto flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-2 py-1 rounded-xl hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary text-on-surface"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span class="font-label-sm text-label-sm">Volver</span></a><h1  tabindex="-1" class="text-headline-sm font-headline-sm font-bold tracking-tight text-on-surface">Anclaje <span class="whitespace-nowrap">5-4-3-2-1</span></h1></div><a href="#/ajustes" class="ml-auto flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-2 py-1 rounded-xl hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary text-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">settings</span><span class="font-label-sm text-label-sm">Ajustes</span></a></div></header>
+<main class="con-nav w-full max-w-md mx-auto px-margin pt-space-lg flex flex-col gap-space-lg">
+<p class="font-body-md text-body-md text-on-surface-variant">Lleva la atención al presente nombrando lo que percibes. Avanza a tu ritmo.</p>
+<section aria-live="off" class="bg-surface-container-lowest rounded-[24px] p-space-lg ambient-card-shadow dark:border dark:border-outline-variant flex flex-col gap-space-sm"><p id="ancla-n" class="font-label-md text-label-md text-primary">Paso 1 de 5</p><h2 id="ancla-t" class="font-headline-md text-headline-md text-on-surface"></h2><p id="ancla-d" class="font-body-lg text-body-lg text-on-surface-variant"></p></section>
+<div class="grid grid-cols-2 gap-space-sm"><button type="button" id="ancla-ant" class="w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-surface-container-high text-on-surface hover:opacity-90 disabled:opacity-50"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span>Anterior</span></button><button type="button" id="ancla-sig" class="w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-primary-container text-on-primary hover:opacity-90"><span>Siguiente</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button></div>
+<section aria-labelledby="ancla-tt" class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm dark:border dark:border-outline-variant"><h2 id="ancla-tt" class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Texto de la práctica</h2><ol id="ancla-texto" class="space-y-space-md"></ol></section>
+</main></div>
+<div id="v-animo" class="vista" hidden><header class="sticky top-0 z-40 bg-surface-container-low dark:bg-inverse-surface shadow-sm dark:shadow-none"><div class="flex flex-wrap justify-between items-center w-full px-margin py-space-sm max-w-md mx-auto gap-space-sm"><div class="flex items-center gap-space-sm flex-1 min-w-min"><h1  tabindex="-1" class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface">Registrar mi ánimo</h1></div><a href="#/ajustes" class="ml-auto flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-2 py-1 rounded-xl hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary text-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">settings</span><span class="font-label-sm text-label-sm">Ajustes</span></a></div></header>
+<main class="con-nav w-full max-w-md mx-auto px-margin pt-space-lg min-h-[calc(100dvh-4.5rem)] flex flex-col">
+<form id="f-animo" novalidate class="flex-1 flex flex-col justify-end gap-space-lg">
+<div class="flex flex-col gap-space-lg">
+<p id="animo-ultimo" class="font-body-md text-body-md text-on-surface-variant bg-surface-container-low rounded px-space-md py-space-sm" hidden></p>
+<section class="flex flex-col gap-space-md"><h2 id="mood-q" class="font-headline-lg text-headline-lg text-on-surface">¿Cómo te sientes ahora?</h2>
+<div role="radiogroup" aria-labelledby="mood-q" class="moods"><label class="mood-option group relative flex flex-col items-center justify-center gap-space-xs min-h-[76px] px-1 py-space-sm rounded border border-outline bg-surface-container-lowest text-on-surface-variant cursor-pointer hover:bg-surface-container has-[:checked]:bg-secondary has-[:checked]:text-on-secondary has-[:checked]:border-secondary has-[:checked]:ambient-card-shadow has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-95 transition-all duration-200"><input type="radio" name="animo" value="1" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:block absolute top-1 right-1 text-[16px]" aria-hidden="true">check_circle</span><span class="face material-symbols-outlined text-[28px]" aria-hidden="true">sentiment_very_dissatisfied</span><span class="font-label-sm text-label-sm text-center leading-tight group-has-[:checked]:font-semibold">Muy mal</span></label><label class="mood-option group relative flex flex-col items-center justify-center gap-space-xs min-h-[76px] px-1 py-space-sm rounded border border-outline bg-surface-container-lowest text-on-surface-variant cursor-pointer hover:bg-surface-container has-[:checked]:bg-secondary has-[:checked]:text-on-secondary has-[:checked]:border-secondary has-[:checked]:ambient-card-shadow has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-95 transition-all duration-200"><input type="radio" name="animo" value="2" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:block absolute top-1 right-1 text-[16px]" aria-hidden="true">check_circle</span><span class="face material-symbols-outlined text-[28px]" aria-hidden="true">sentiment_dissatisfied</span><span class="font-label-sm text-label-sm text-center leading-tight group-has-[:checked]:font-semibold">Mal</span></label><label class="mood-option group relative flex flex-col items-center justify-center gap-space-xs min-h-[76px] px-1 py-space-sm rounded border border-outline bg-surface-container-lowest text-on-surface-variant cursor-pointer hover:bg-surface-container has-[:checked]:bg-secondary has-[:checked]:text-on-secondary has-[:checked]:border-secondary has-[:checked]:ambient-card-shadow has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-95 transition-all duration-200"><input type="radio" name="animo" value="3" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:block absolute top-1 right-1 text-[16px]" aria-hidden="true">check_circle</span><span class="face material-symbols-outlined text-[28px]" aria-hidden="true">sentiment_neutral</span><span class="font-label-sm text-label-sm text-center leading-tight group-has-[:checked]:font-semibold">Regular</span></label><label class="mood-option group relative flex flex-col items-center justify-center gap-space-xs min-h-[76px] px-1 py-space-sm rounded border border-outline bg-surface-container-lowest text-on-surface-variant cursor-pointer hover:bg-surface-container has-[:checked]:bg-secondary has-[:checked]:text-on-secondary has-[:checked]:border-secondary has-[:checked]:ambient-card-shadow has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-95 transition-all duration-200"><input type="radio" name="animo" value="4" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:block absolute top-1 right-1 text-[16px]" aria-hidden="true">check_circle</span><span class="face material-symbols-outlined text-[28px]" aria-hidden="true">sentiment_satisfied</span><span class="font-label-sm text-label-sm text-center leading-tight group-has-[:checked]:font-semibold">Bien</span></label><label class="mood-option group relative flex flex-col items-center justify-center gap-space-xs min-h-[76px] px-1 py-space-sm rounded border border-outline bg-surface-container-lowest text-on-surface-variant cursor-pointer hover:bg-surface-container has-[:checked]:bg-secondary has-[:checked]:text-on-secondary has-[:checked]:border-secondary has-[:checked]:ambient-card-shadow has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-95 transition-all duration-200"><input type="radio" name="animo" value="5" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:block absolute top-1 right-1 text-[16px]" aria-hidden="true">check_circle</span><span class="face material-symbols-outlined text-[28px]" aria-hidden="true">sentiment_very_satisfied</span><span class="font-label-sm text-label-sm text-center leading-tight group-has-[:checked]:font-semibold">Muy bien</span></label></div>
+<p id="animo-error" role="alert" class="font-body-md text-body-md text-error font-semibold flex items-center gap-space-sm" hidden></p></section>
+<details id="mas" class="group/d bg-surface-container-lowest rounded ambient-card-shadow overflow-hidden dark:border dark:border-outline-variant"><summary class="w-full min-h-[56px] px-space-lg py-space-md flex items-center justify-between gap-space-sm text-left text-on-surface font-label-lg text-label-lg cursor-pointer list-none hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><span>Añadir factores y nota (opcional)</span><span class="material-symbols-outlined group-open/d:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary>
+<div class="px-space-lg pb-space-lg pt-space-xs flex flex-col gap-space-md"><fieldset><legend class="font-label-lg text-label-lg text-on-surface mb-space-sm">¿Qué influyó?</legend><div class="flex flex-wrap gap-space-sm"><label class="group min-h-[48px] px-space-md rounded-lg border border-outline text-on-surface-variant font-label-md text-label-md flex items-center gap-1 cursor-pointer hover:bg-surface-container has-[:checked]:bg-primary-fixed has-[:checked]:text-on-primary-fixed has-[:checked]:border-2 has-[:checked]:border-primary-container has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary transition-colors"><input type="checkbox" name="factor" value="Estudios" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:inline-block text-[18px]" aria-hidden="true">check</span><span>Estudios</span></label><label class="group min-h-[48px] px-space-md rounded-lg border border-outline text-on-surface-variant font-label-md text-label-md flex items-center gap-1 cursor-pointer hover:bg-surface-container has-[:checked]:bg-primary-fixed has-[:checked]:text-on-primary-fixed has-[:checked]:border-2 has-[:checked]:border-primary-container has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary transition-colors"><input type="checkbox" name="factor" value="Sueño" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:inline-block text-[18px]" aria-hidden="true">check</span><span>Sueño</span></label><label class="group min-h-[48px] px-space-md rounded-lg border border-outline text-on-surface-variant font-label-md text-label-md flex items-center gap-1 cursor-pointer hover:bg-surface-container has-[:checked]:bg-primary-fixed has-[:checked]:text-on-primary-fixed has-[:checked]:border-2 has-[:checked]:border-primary-container has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary transition-colors"><input type="checkbox" name="factor" value="Familia" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:inline-block text-[18px]" aria-hidden="true">check</span><span>Familia</span></label><label class="group min-h-[48px] px-space-md rounded-lg border border-outline text-on-surface-variant font-label-md text-label-md flex items-center gap-1 cursor-pointer hover:bg-surface-container has-[:checked]:bg-primary-fixed has-[:checked]:text-on-primary-fixed has-[:checked]:border-2 has-[:checked]:border-primary-container has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary transition-colors"><input type="checkbox" name="factor" value="Descanso" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:inline-block text-[18px]" aria-hidden="true">check</span><span>Descanso</span></label></div></fieldset>
+<div class="flex flex-col gap-space-xs"><label for="nota" class="font-label-lg text-label-lg text-on-surface">Nota personal</label><textarea id="nota" rows="3" maxlength="300" placeholder="Escribe cómo fue tu día..." class="w-full min-h-[56px] rounded border border-outline bg-surface text-on-surface font-body-md text-body-md p-space-md focus:border-2 focus:border-primary focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"></textarea></div></div></details>
 </div>
+<div class="pt-space-md"><button type="submit" id="guardar" class="w-full min-h-[52px] rounded-xl bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:opacity-95 active:scale-95 transition-all duration-200 ambient-card-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Guardar</button>
+<p id="animo-confirma" class="mt-space-sm text-center font-body-md text-body-md text-primary font-semibold" hidden></p></div></form></main></div>
+<div id="v-progreso" class="vista" hidden><header class="sticky top-0 z-40 bg-surface-container-low dark:bg-inverse-surface shadow-sm dark:shadow-none"><div class="flex flex-wrap justify-between items-center w-full px-margin py-space-sm max-w-md mx-auto gap-space-sm"><div class="flex items-center gap-space-sm flex-1 min-w-min"><h1  tabindex="-1" class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface">Progreso</h1></div><a href="#/ajustes" class="ml-auto flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-2 py-1 rounded-xl hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary text-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">settings</span><span class="font-label-sm text-label-sm">Ajustes</span></a></div></header>
+<main class="con-nav w-full max-w-md mx-auto px-margin pt-space-lg space-y-space-lg">
+<p id="prog-vacio" class="bg-surface-container-lowest rounded-[24px] p-space-lg ambient-card-shadow dark:border dark:border-outline-variant font-body-lg text-body-lg text-on-surface-variant" hidden></p>
+<div id="prog-datos" class="space-y-space-lg">
+<section aria-labelledby="sem-t"><h2 id="sem-t" class="sr-only">Tu semana</h2><div class="tiles grid grid-cols-3 gap-space-sm">
+<div class="bg-surface-container-lowest rounded p-space-md ambient-card flex flex-col justify-between min-h-[112px] dark:border dark:border-outline-variant"><span id="r-regs" class="text-headline-md font-headline-md text-primary">0</span><span class="text-label-md font-label-md text-on-surface-variant mt-space-xs">Registros</span></div>
+<div class="bg-surface-container-lowest rounded p-space-md ambient-card flex flex-col justify-between min-h-[112px] dark:border dark:border-outline-variant"><span id="r-racha" class="text-headline-md font-headline-md text-secondary">0</span><span class="text-label-md font-label-md text-on-surface-variant mt-space-xs">Días seguidos</span></div>
+<div class="bg-surface-container-lowest rounded p-space-md ambient-card flex flex-col justify-between min-h-[112px] dark:border dark:border-outline-variant"><span id="r-prac" class="text-headline-md font-headline-md text-primary">0</span><span class="text-label-md font-label-md text-on-surface-variant mt-space-xs">Prácticas</span></div></div>
+<p id="r-resumen" class="font-body-md text-body-md text-on-surface-variant mt-space-md"></p></section>
+<section aria-labelledby="chart-title" class="bg-surface-container-lowest rounded-[24px] p-space-lg ambient-card-shadow dark:border dark:border-outline-variant"><h2 id="chart-title" class="text-headline-sm font-headline-sm text-on-surface mb-space-md">Ánimo de los últimos 7 días</h2>
+<div id="grafico" aria-hidden="true" class="grid grid-cols-7 gap-space-sm items-end h-44 pt-space-md"></div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-space-sm">Cada barra es el promedio del día (de 1 a 5). La lista de abajo tiene los mismos datos.</p></section>
+<section aria-labelledby="history-title" class="bg-surface-container-lowest rounded-[24px] p-space-lg ambient-card-shadow dark:border dark:border-outline-variant"><h2 id="history-title" class="text-headline-sm font-headline-sm text-on-surface mb-space-sm">Registro diario</h2><ul id="tabla-dias" class="divide-y divide-outline-variant/40"></ul></section>
+<section id="bloque-factores" aria-labelledby="fac-t" class="bg-surface-container-lowest rounded-[24px] p-space-lg ambient-card-shadow dark:border dark:border-outline-variant" hidden><h2 id="fac-t" class="text-headline-sm font-headline-sm text-on-surface mb-space-sm">Lo que más influyó</h2><p id="factores" class="font-body-md text-body-md text-on-surface-variant"></p></section>
+<section aria-labelledby="ult-t" class="bg-surface-container-lowest rounded-[24px] p-space-lg ambient-card-shadow dark:border dark:border-outline-variant"><h2 id="ult-t" class="text-headline-sm font-headline-sm text-on-surface mb-space-sm">Últimos registros</h2><ul id="ultimos" class="divide-y divide-outline-variant/40"></ul></section>
+</div></main></div>
+<div id="v-recordatorios" class="vista" hidden><header class="sticky top-0 z-40 bg-surface-container-low dark:bg-inverse-surface shadow-sm dark:shadow-none"><div class="flex flex-wrap justify-between items-center w-full px-margin py-space-sm max-w-md mx-auto gap-space-sm"><div class="flex items-center gap-space-sm flex-1 min-w-min"><h1  tabindex="-1" class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface">Recordatorios</h1></div><a href="#/ajustes" class="ml-auto flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-2 py-1 rounded-xl hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary text-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">settings</span><span class="font-label-sm text-label-sm">Ajustes</span></a></div></header>
+<main class="con-nav w-full max-w-md mx-auto px-margin pt-space-lg flex flex-col gap-space-lg">
+<section aria-labelledby="card-heading" class="bg-surface-container-lowest rounded-[24px] p-space-lg ambient-card-shadow dark:border dark:border-outline-variant flex flex-col gap-space-md"><h2 id="card-heading" class="sr-only">Configuración de recordatorios</h2>
+<div class="flex items-center justify-between gap-space-md min-h-[48px] py-space-xs"><span id="sw-rec-l" class="font-body-md text-body-md font-semibold text-on-surface flex-1">Recordatorio diario<span id="sw-rec-t" class="block font-label-md text-label-md text-on-surface-variant font-normal">Desactivado</span></span>
+<button type="button" role="switch" id="sw-rec" aria-checked="false" aria-labelledby="sw-rec-l" class="group relative flex items-center w-14 h-8 rounded-full shrink-0 min-h-[48px] min-w-[56px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><span aria-hidden="true" class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-8 rounded-full bg-outline group-aria-checked:bg-primary-container transition-colors duration-200"></span><span aria-hidden="true" class="relative ml-1 inline-block w-6 h-6 rounded-full bg-white shadow-sm transition-transform duration-200 group-aria-checked:translate-x-6"></span></button></div>
+<div class="h-px bg-surface-container-high w-full"></div>
+<div class="flex flex-col gap-space-sm"><label for="hora-rec" class="font-body-md text-body-md font-semibold text-on-surface flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">schedule</span><span>Hora del recordatorio</span></label>
+<input id="hora-rec" type="time" value="20:00" class="min-h-[48px] px-space-md rounded bg-surface-container-low text-on-surface font-label-lg text-label-lg border border-outline focus:border-primary focus:ring-0 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"></div></section>
+<div class="bg-surface-container-lowest rounded-[24px] p-space-lg ambient-card-shadow dark:border dark:border-outline-variant flex flex-col gap-space-md"><div id="estado-av" class="flex items-start gap-space-sm px-space-md py-space-sm rounded bg-surface-container-low text-on-surface-variant min-h-[48px]"><span class="material-symbols-outlined mt-0.5" aria-hidden="true">notifications_off</span><div><p id="perm-estado" class="font-body-md text-body-md text-on-surface font-semibold"></p><p id="perm-expl" class="font-body-md text-body-md text-on-surface-variant mt-space-xs"></p></div></div>
+<button type="button" id="perm-pedir" class="w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-secondary text-on-secondary shadow-sm hover:opacity-95" hidden><span class="material-symbols-outlined" aria-hidden="true">notifications_active</span><span>Permitir avisos</span></button>
+<button type="button" id="perm-probar" class="w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-primary-fixed text-on-primary-fixed hover:opacity-90" hidden><span class="material-symbols-outlined" aria-hidden="true">notifications</span><span>Probar un aviso</span></button></div>
+<p class="font-label-md text-label-md text-on-surface-variant px-space-xs">En este prototipo el aviso se muestra mientras la aplicación está abierta. Un recordatorio con la aplicación cerrada necesitaría un servicio externo, que este prototipo no incluye.</p>
+</main></div>
+<div id="v-ajustes" class="vista" hidden><header class="sticky top-0 z-40 bg-surface-container-low dark:bg-inverse-surface shadow-sm dark:shadow-none"><div class="flex flex-wrap justify-between items-center w-full px-margin py-space-sm max-w-md mx-auto gap-space-sm"><div class="flex items-center gap-space-sm flex-1 min-w-min"><a href="#/inicio" class="ml-auto flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-2 py-1 rounded-xl hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary text-on-surface"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span class="font-label-sm text-label-sm">Volver</span></a><h1  tabindex="-1" class="text-headline-sm font-headline-sm font-bold tracking-tight text-on-surface">Ajustes</h1></div></div></header>
+<main class="con-nav w-full max-w-md mx-auto px-margin pt-space-lg space-y-space-md">
+<section aria-labelledby="h-tema" class="bg-surface-container-lowest rounded-[20px] p-space-lg card-ambient dark:border dark:border-outline-variant"><div class="flex items-center gap-space-sm mb-space-md"><span class="material-symbols-outlined text-primary" aria-hidden="true">dark_mode</span><h2 id="h-tema" class="font-title-lg text-title-lg text-on-surface">Modo oscuro</h2></div><div role="radiogroup" aria-labelledby="h-tema" class="seg3 grid grid-cols-3 gap-space-sm"><label class="group option-chip min-h-[48px] px-2 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1 text-center cursor-pointer border border-outline text-on-surface hover:bg-surface-container has-[:checked]:bg-secondary has-[:checked]:text-on-secondary has-[:checked]:border-secondary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-95 transition-all duration-200"><input type="radio" name="tema" value="light" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:inline-block text-[18px]" aria-hidden="true">check</span><span>Claro</span></label><label class="group option-chip min-h-[48px] px-2 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1 text-center cursor-pointer border border-outline text-on-surface hover:bg-surface-container has-[:checked]:bg-secondary has-[:checked]:text-on-secondary has-[:checked]:border-secondary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-95 transition-all duration-200"><input type="radio" name="tema" value="dark" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:inline-block text-[18px]" aria-hidden="true">check</span><span>Oscuro</span></label><label class="group option-chip min-h-[48px] px-2 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1 text-center cursor-pointer border border-outline text-on-surface hover:bg-surface-container has-[:checked]:bg-secondary has-[:checked]:text-on-secondary has-[:checked]:border-secondary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-95 transition-all duration-200"><input type="radio" name="tema" value="auto" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:inline-block text-[18px]" aria-hidden="true">check</span><span>Automático</span></label></div></section>
+<section aria-labelledby="h-tam" class="bg-surface-container-lowest rounded-[20px] p-space-lg card-ambient dark:border dark:border-outline-variant"><div class="flex items-center gap-space-sm mb-space-md"><span class="material-symbols-outlined text-primary" aria-hidden="true">text_fields</span><h2 id="h-tam" class="font-title-lg text-title-lg text-on-surface">Tamaño del texto</h2></div><div role="radiogroup" aria-labelledby="h-tam" class="seg3 grid grid-cols-3 gap-space-sm"><label class="group option-chip min-h-[48px] px-2 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1 text-center cursor-pointer border border-outline text-on-surface hover:bg-surface-container has-[:checked]:bg-secondary has-[:checked]:text-on-secondary has-[:checked]:border-secondary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-95 transition-all duration-200"><input type="radio" name="tam" value="normal" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:inline-block text-[18px]" aria-hidden="true">check</span><span>Normal</span></label><label class="group option-chip min-h-[48px] px-2 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1 text-center cursor-pointer border border-outline text-on-surface hover:bg-surface-container has-[:checked]:bg-secondary has-[:checked]:text-on-secondary has-[:checked]:border-secondary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-95 transition-all duration-200"><input type="radio" name="tam" value="large" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:inline-block text-[18px]" aria-hidden="true">check</span><span>Grande</span></label><label class="group option-chip min-h-[48px] px-2 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1 text-center cursor-pointer border border-outline text-on-surface hover:bg-surface-container has-[:checked]:bg-secondary has-[:checked]:text-on-secondary has-[:checked]:border-secondary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary active:scale-95 transition-all duration-200"><input type="radio" name="tam" value="xlarge" class="sr-only"><span class="material-symbols-outlined hidden group-has-[:checked]:inline-block text-[18px]" aria-hidden="true">check</span><span>Muy grande</span></label></div></section>
+<section aria-labelledby="h-mov" class="bg-surface-container-lowest rounded-[20px] p-space-lg card-ambient dark:border dark:border-outline-variant"><div class="flex items-center gap-space-sm mb-space-md"><span class="material-symbols-outlined text-primary" aria-hidden="true">motion_photos_off</span><h2 id="h-mov" class="font-title-lg text-title-lg text-on-surface">Movimiento</h2></div>
+<label for="mov" class="flex items-center justify-between min-h-[48px] cursor-pointer rounded px-space-sm -mx-space-sm hover:bg-surface-container-low focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-secondary gap-space-md"><span class="font-body-md text-body-md text-on-surface">Reducir animaciones</span><span class="relative inline-flex items-center justify-center w-12 h-12 shrink-0"><input id="mov" type="checkbox" class="w-6 h-6 rounded border-2 border-outline bg-transparent text-primary-container focus:ring-0 focus:ring-offset-0 cursor-pointer"></span></label></section>
+<section id="bloque-instalar" aria-labelledby="h-inst" class="bg-surface-container-lowest rounded-[20px] p-space-lg card-ambient dark:border dark:border-outline-variant" hidden><div class="flex items-center gap-space-sm mb-space-md"><span class="material-symbols-outlined text-primary" aria-hidden="true">download</span><h2 id="h-inst" class="font-title-lg text-title-lg text-on-surface">Instalar</h2></div><p class="font-body-md text-body-md text-on-surface-variant mb-space-md">Puedes instalarla para abrirla como una aplicación más.</p><button type="button" id="btn-instalar" class="w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-primary-container text-on-primary hover:opacity-90"><span class="material-symbols-outlined" aria-hidden="true">download</span><span>Instalar la aplicación</span></button></section>
+<section aria-labelledby="h-priv" class="bg-surface-container-lowest rounded-[20px] p-space-lg card-ambient dark:border dark:border-outline-variant"><div class="flex items-center gap-space-sm mb-space-md"><span class="material-symbols-outlined text-primary" aria-hidden="true">shield_person</span><h2 id="h-priv" class="font-title-lg text-title-lg text-on-surface">Privacidad</h2></div><p id="priv-estado" class="font-body-md text-body-md text-on-surface-variant mb-space-md"></p>
+<div id="priv-acc" class="flex flex-col gap-space-sm">
+<button type="button" id="priv-cambiar" class="w-full min-h-[48px] px-space-lg rounded-xl bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-between hover:opacity-90 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><span id="priv-cambiar-t">Cambiar</span><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+<button type="button" id="priv-exportar" class="w-full min-h-[48px] px-space-lg rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-between hover:opacity-90 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><span>Descargar mis registros</span><span class="material-symbols-outlined" aria-hidden="true">download</span></button>
+<button type="button" id="priv-borrar" class="w-full min-h-[48px] px-space-lg rounded-xl bg-error-container text-on-error-container font-label-lg text-label-lg flex items-center justify-between hover:opacity-90 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><span>Borrar mis registros</span><span class="material-symbols-outlined" aria-hidden="true">delete</span></button></div>
+<div id="priv-confirma" hidden role="group" aria-labelledby="priv-c-t" class="flex flex-col gap-space-sm"><p id="priv-c-t" class="font-body-md text-body-md text-on-surface font-semibold">¿Borrar todos tus registros? No se puede deshacer.</p>
+<div class="grid grid-cols-2 gap-space-sm"><button type="button" id="priv-borrar-no" class="w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary bg-surface-container-high text-on-surface hover:opacity-90">Cancelar</button><button type="button" id="priv-borrar-si" class="w-full min-h-[48px] rounded-xl bg-[#ba1a1a] dark:bg-[#ffb4ab] text-white dark:text-[#690005] font-label-lg text-label-lg px-space-md w-full min-h-[48px] rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-sm px-space-lg py-3 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Sí, borrar</button></div></div></section>
+<section aria-labelledby="h-acerca" class="bg-surface-container-lowest rounded-[20px] p-space-lg card-ambient dark:border dark:border-outline-variant"><div class="flex items-center gap-space-sm mb-space-md"><span class="material-symbols-outlined text-primary" aria-hidden="true">info</span><h2 id="h-acerca" class="font-title-lg text-title-lg text-on-surface">Acerca de este prototipo</h2></div><p class="font-body-md text-body-md text-on-surface-variant">Es una herramienta de apoyo, no un tratamiento. Prototipo de investigación (versión 0.4): propuesta de diseño, no una aplicación terminada. Pantallas diseñadas con Google Stitch y programadas con Claude.</p></section>
+</main></div>
+<nav id="barra" aria-label="Navegación principal" class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-low dark:bg-inverse-surface shadow-sm dark:shadow-none"><div class="flex flex-wrap justify-around items-center gap-space-xs px-space-sm py-space-sm max-w-md mx-auto"><a href="#/inicio" data-nav="inicio" class="flex-[1_1_4.25rem] flex flex-col items-center justify-center px-1 py-2 min-h-[48px] rounded-full hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><span class="material-symbols-outlined" aria-hidden="true">home</span><span class="font-label-sm text-label-sm mt-0.5">Inicio</span></a><a href="#/animo" data-nav="animo" class="flex-[1_1_4.25rem] flex flex-col items-center justify-center px-1 py-2 min-h-[48px] rounded-full hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><span class="material-symbols-outlined" aria-hidden="true">mood</span><span class="font-label-sm text-label-sm mt-0.5">Ánimo</span></a><a href="#/progreso" data-nav="progreso" class="flex-[1_1_4.25rem] flex flex-col items-center justify-center px-1 py-2 min-h-[48px] rounded-full hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><span class="material-symbols-outlined" aria-hidden="true">insights</span><span class="font-label-sm text-label-sm mt-0.5">Progreso</span></a><a href="#/recordatorios" data-nav="recordatorios" class="flex-[1_1_4.25rem] flex flex-col items-center justify-center px-1 py-2 min-h-[48px] rounded-full hover:bg-surface-container active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"><span class="material-symbols-outlined" aria-hidden="true">notifications</span><span class="font-label-sm text-label-sm mt-0.5">Recordatorios</span></a></div></nav>
 
+<div id="toast" aria-hidden="true" class="fixed left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full shadow-md font-label-md text-label-md" style="bottom: calc(var(--nav-h, 6rem) + .5rem)"></div>
+</div>
+<noscript><p style="padding:1rem">Esta aplicación necesita JavaScript.</p></noscript>
 <script src="app.js"></script>
 </body>
 </html>
