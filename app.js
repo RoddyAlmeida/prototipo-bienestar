@@ -86,7 +86,8 @@
   };
   function ruta() {
     if (!prefs.onboarded) return;
-    var k = (location.hash || '#/inicio').replace('#/', '');
+    var partes = (location.hash || '#/inicio').replace('#/', '').split('?');
+    var k = partes[0], auto = partes[1] === 'inicio';
     var v = VISTAS[k] || VISTAS.inicio;
     detenerPractica(true);
     $$('.vista').forEach(function (s) { s.hidden = s.id !== v.id; });
@@ -96,13 +97,16 @@
     document.title = v.titulo + ' · Prototipo de bienestar';
     if (v.al) v.al();
     var h = $('#' + v.id + ' h1'); if (h) { h.focus(); window.scrollTo(0, 0); }
+    if (auto && v.id === 'v-resp') {       // «Comenzar» desde la lista de prácticas: la práctica arranca al llegar
+      iniciarPractica(true);
+      if (history.replaceState) history.replaceState(null, '', '#/' + k);
+    }
   }
 
   /* ---------- Inicio ---------- */
   function vistaInicio() {
     var h = new Date().getHours();
-    var s = h < 12 ? 'Buenos días.' : (h < 19 ? 'Buenas tardes.' : 'Buenas noches.');
-    $('#saludo').textContent = s + ' ¿Qué quieres hacer?';
+    $('#kicker').textContent = (h < 12 ? 'Buenos días' : (h < 19 ? 'Buenas tardes' : 'Buenas noches')) + ', espacio de calma';
     var ef = $('#enfoque-l'); ef.hidden = !prefs.enfoque; ef.textContent = prefs.enfoque ? 'Tu enfoque: ' + prefs.enfoque.toLowerCase() + '.' : '';
     var hoy = claveDia(Date.now());
     var a = datos.animos.some(function (x) { return claveDia(x.t) === hoy; });
@@ -159,14 +163,14 @@
     $('#anillo-p').style.strokeDashoffset = '0';
     $('#circulo').className = 'circulo';
     $('#p-iniciar').hidden = false; $('#p-pausa').hidden = true; $('#p-detener').hidden = true;
-    $('#p-iniciar').textContent = 'Comenzar';
+    $('#p-iniciar span').textContent = 'Comenzar';
   }
-  function iniciarPractica() {
+  function iniciarPractica(sinFoco) {
     var c = cfg();
     P.corre = true; P.pausa = false; P.resta = c.seg; P.faseAnt = '';
     $('#circulo').className = 'circulo anim' + (c.cuadrada ? ' cuadrada' : '');
     $('#p-iniciar').hidden = true; $('#p-pausa').hidden = false; $('#p-detener').hidden = false;
-    $('#p-pausa').textContent = 'Pausar';
+    $('#p-pausa span').textContent = 'Pausar';
     anunciar('Práctica iniciada. Dura ' + (c.seg === 60 ? 'un minuto' : (c.seg / 60) + ' minutos') + '.');
     pintarPractica();
     window.clearInterval(P.tm);
@@ -175,12 +179,12 @@
       P.resta -= 1; pintarPractica();
       if (P.resta <= 0) terminarPractica();
     }, 1000);
-    $('#p-pausa').focus();
+    if (sinFoco !== true) $('#p-pausa').focus();
   }
   function alternarPausa() {
     P.pausa = !P.pausa;
     $('#circulo').classList.toggle('pausa', P.pausa);
-    $('#p-pausa').textContent = P.pausa ? 'Reanudar' : 'Pausar';
+    $('#p-pausa span').textContent = P.pausa ? 'Reanudar' : 'Pausar';
     anunciar(P.pausa ? 'Práctica en pausa.' : 'Práctica reanudada.');
     pintarPractica();
   }
@@ -191,7 +195,7 @@
     $('#anillo-p').style.strokeDashoffset = '100';
     $('#circulo').className = 'circulo';
     $('#p-pausa').hidden = true; $('#p-detener').hidden = true;
-    $('#p-iniciar').hidden = false; $('#p-iniciar').textContent = 'Repetir';
+    $('#p-iniciar').hidden = false; $('#p-iniciar span').textContent = 'Repetir';
     vibrar(); anunciar('Práctica completada.'); $('#p-iniciar').focus();
   }
   function detenerPractica(silencio) {
@@ -200,7 +204,7 @@
     if (silencio === true) return;
     $('#fase').textContent = 'Práctica detenida'; $('#circulo').className = 'circulo';
     $('#p-pausa').hidden = true; $('#p-detener').hidden = true;
-    $('#p-iniciar').hidden = false; $('#p-iniciar').textContent = 'Comenzar';
+    $('#p-iniciar').hidden = false; $('#p-iniciar span').textContent = 'Comenzar';
     anunciar('Práctica detenida.'); $('#p-iniciar').focus();
   }
 
@@ -332,7 +336,7 @@
       ex.textContent = 'Para recibir el recordatorio, permite los avisos de este sitio en los ajustes del navegador o del sistema.';
     } else if (p === 'default') {
       st.textContent = 'Estado de los avisos: aún no solicitados.';
-      ex.textContent = 'Los avisos se usan solo para recordarte a la hora elegida que registres tu ánimo o hagas una práctica. No se envía ningún dato. Si pulsas el botón, el navegador te pedirá permiso.';
+      ex.textContent = 'Se usan solo para recordarte a la hora elegida. No se envía ningún dato. Al pulsar el botón, el navegador te pedirá permiso.';
       pedir.hidden = false;
     } else {
       st.textContent = 'Estado de los avisos: no disponibles en este navegador.';
@@ -392,7 +396,7 @@
 
   /* ---------- Eventos ---------- */
   function enlazar() {
-    $('#p-iniciar').addEventListener('click', iniciarPractica);
+    $('#p-iniciar').addEventListener('click', function () { iniciarPractica(); });
     $('#p-pausa').addEventListener('click', alternarPausa);
     $('#p-detener').addEventListener('click', function () { detenerPractica(); });
     $('#ancla-ant').addEventListener('click', function () { if (an > 0) { an--; pintarAncla(true); } });
